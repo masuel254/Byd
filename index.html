@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEAL U DM-i · Guide</title>
+<meta name="claude:search" content="Guide pratique mobile en français du BYD SEAL U DM-i. On parcourt des fiches classées par thème (clés, modes hybrides, recharge, aides à la conduite, voyants, entretien, pannes) ou on cherche un mot-clé. Interface sombre façon application, tuiles colorées et fiches dépliables. Équivalent d'un manuel du propriétaire simplifié.">
+<meta name="description" content="Guide pratique en français du BYD SEAL U DM-i : modes hybrides, recharge, aides à la conduite, voyants, entretien.">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SEAL U">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#111a2e; --card:#141f36; --line:#22304d; --tx:#e6ecf7; --mut:#93a3bf;
+  --acc:#2dd4bf; --r:16px; --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme=dark]){ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#0d9488; }
+}
+[data-theme=light]{ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#0d9488; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(24px + var(--safe-b))}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + var(--safe-t)) 16px 12px}
+.bar{display:flex;align-items:center;gap:10px;min-height:36px}
+.back{border:0;background:var(--card);color:var(--tx);width:36px;height:36px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);cursor:pointer;flex:none}
+.back[hidden]{display:none}
+.ttl{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-weight:500;font-size:12px;color:var(--mut);letter-spacing:0}
+.search{margin-top:10px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px 11px 40px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);outline:none}
+.search input:focus{border-color:var(--acc)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{padding:18px;border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card) 70%);border:1px solid var(--line);margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mut);font-size:14.5px}
+.quick{display:flex;gap:8px;overflow-x:auto;margin:14px -18px -4px;padding:0 18px 4px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:13.5px;padding:7px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--tx);text-decoration:none;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.tile{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--tx);min-height:118px;transition:transform .12s}
+.tile:active{transform:scale(.98)}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:15px;line-height:1.25}
+.tile span{font-size:12.5px;color:var(--mut);line-height:1.35}
+.sechead{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.sechead h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.sechead p{margin:2px 0 0;color:var(--mut);font-size:14px}
+details{scroll-margin-top:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-weight:650;position:relative;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+summary .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.body{padding:0 16px 16px;font-size:15.2px}
+.body p{margin:0 0 10px}
+.body ul,.body ol{margin:0 0 10px;padding-left:20px}
+.body li{margin:0 0 6px}
+.body b{color:var(--tx)}
+.path{font-size:13.5px;background:var(--bg2);border:1px solid var(--line);padding:1px 7px;border-radius:7px;white-space:normal}
+table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.note,.warn,.lvl{border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:14.2px}
+.note{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc)}
+.warn{background:color-mix(in srgb,#ef4444 13%,transparent);border-left:3px solid #ef4444}
+.lvl.r{background:color-mix(in srgb,#ef4444 16%,transparent);border-left:4px solid #ef4444}
+.lvl.o{background:color-mix(in srgb,#f59e0b 16%,transparent);border-left:4px solid #f59e0b}
+.lvl.g{background:color-mix(in srgb,#22c55e 15%,transparent);border-left:4px solid #22c55e}
+.res{display:block;padding:13px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;text-decoration:none;color:var(--tx)}
+.res small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:2px}
+.res mark{background:color-mix(in srgb,var(--acc) 35%,transparent);color:inherit;border-radius:3px}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+footer{max-width:760px;margin:10px auto 0;padding:0 16px;color:var(--mut);font-size:12.5px;line-height:1.5}
+.install{display:none;width:100%;margin:0 0 16px;padding:12px;border-radius:14px;border:1px dashed var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.about{margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button class="back" id="back" hidden aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="ttl" id="ttl">BYD SEAL U DM-i<small>Guide pratique du propriétaire</small></div>
+  </div>
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Rechercher : recharge, voyant huile, NFC…" autocomplete="off" enterkeyhint="search">
+  </div>
+</header>
+<main id="view"></main>
+<footer>
+  Guide non officiel, rédigé à partir du manuel d'utilisation français du SEAL U DM-i (édition 2024). Les fonctions marquées « selon version » n'équipent pas toutes les finitions. En cas de doute, le manuel BYD et votre concessionnaire font foi.
+</footer>
+<script>
+/* Contenu du guide : résumé rédigé à partir du manuel d'utilisation FR du BYD SEAL U DM-i (édition 2024).
+   Les éléments marqués « selon version » n'équipent pas toutes les finitions. */
+window.GUIDE = [
+{
+  id: "cles", title: "Clés & accès", sub: "Clé, téléphone NFC, portes, hayon", color: "#38bdf8",
+  icon: '<path d="M14 7a4 4 0 1 1-3.5 6H8l-1.5 1.5L5 13l-1.5 1.5L2 13l3-3h5.5A4 4 0 0 1 14 7Z"/><circle cx="15" cy="11" r="1.2"/>',
+  topics: [
+    { t: "Les trois clés de la voiture", h: `
+      <p>La voiture fonctionne avec trois types de clé :</p>
+      <ul>
+        <li><b>La clé intelligente</b> (télécommande). Elle verrouille, ouvre le hayon, permet l'accès et le démarrage sans la sortir de la poche, et sert aussi à localiser la voiture.</li>
+        <li><b>La clé numérique NFC</b> : votre téléphone ou votre montre connectée devient une clé.</li>
+        <li><b>La clé mécanique</b>, cachée dans la clé intelligente. Elle sert de secours quand la pile ou la batterie 12 V est à plat.</li>
+      </ul>
+      <p>Les boutons de la télécommande sont <b>verrouillage</b>, <b>déverrouillage</b>, <b>hayon</b> et <b>START/STOP</b>, avec un petit voyant.</p>
+      <div class="note">La pile de la clé est une <b>CR2032</b> (3 V). Une pile bouton avalée est très dangereuse : gardez-la hors de portée des enfants.</div>`,
+      k: "télécommande pile cr2032 clé mécanique" },
+    { t: "Ouvrir et fermer sans sortir la clé", h: `
+      <p>Il suffit d'avoir la clé sur vous, à environ <b>1 mètre</b> d'une poignée ou du bouton du hayon.</p>
+      <ul>
+        <li><b>Pour fermer</b> : portes fermées, appuyez sur le petit bouton (microrupteur) de la poignée avant. Les clignotants flashent une fois, et les rétroviseurs se rabattent si l'option AUTO est active.</li>
+        <li><b>Pour ouvrir</b> : appuyez sur ce même bouton avec la clé sur vous.</li>
+        <li><b>Pour fermer ou ouvrir les vitres</b> : faites un appui long sur le microrupteur, voiture éteinte. Par défaut, seule la fermeture est activée. Réglage : <span class="path">Paramètres du véhicule → Verrouillages</span>.</li>
+      </ul>
+      <p>Depuis la télécommande, un <b>appui long sur déverrouiller</b> baisse les quatre vitres, pratique pour aérer en été. Vérifiez que personne n'a la main à une fenêtre avant de les refermer à distance.</p>
+      <div class="note">Si une porte, le capot ou le hayon est mal fermé, la voiture se verrouille quand même, mais le klaxon ne sonne qu'une fois et les clignotants ne flashent pas. C'est le signe qu'il faut vérifier.</div>`,
+      k: "verrouiller déverrouiller microrupteur poignée vitres rétroviseurs" },
+    { t: "Utiliser le téléphone comme clé (NFC)", h: `
+      <p><b>Activation</b>, au choix : depuis l'<b>application BYD</b> (rubrique « NFC/Digital key »), par un lien reçu par e-mail, ou depuis les paramètres du véhicule. Il faut d'abord être dans la voiture avec la clé physique, la voiture allumée, sur <b>P</b>. Le service BYD Cloud doit être activé.</p>
+      <p><b>Utilisation :</b></p>
+      <ol>
+        <li>Activez le NFC du téléphone.</li>
+        <li>Pour ouvrir ou fermer, approchez le téléphone du <b>logo NFC sur le rétroviseur côté conducteur</b>.</li>
+        <li>Une fois dans la voiture, posez le téléphone sur le <b>logo NFC intérieur</b> pour autoriser le démarrage.</li>
+        <li>Démarrez rapidement : l'autorisation expire au bout de <b>4 minutes</b>.</li>
+      </ol>
+      <p>Avec un iPhone, la clé peut aussi être ajoutée à l'Apple Watch depuis l'app Watch → Cartes (Wallet).</p>
+      <div class="note">Certains téléphones ne gèrent pas le NFC une fois éteints. Évitez de compter sur cette clé si la batterie du téléphone est presque vide.</div>`,
+      k: "nfc téléphone iphone apple watch wallet clé numérique digital" },
+    { t: "Hayon (coffre) électrique", h: `
+      <ul>
+        <li><b>Depuis la clé</b> : <b>deux appuis</b> sur le bouton hayon pour ouvrir ou fermer, un appui pour arrêter le mouvement.</li>
+        <li><b>De l'extérieur</b> : le bouton sur le hayon, avec la clé sur vous ou la voiture déverrouillée.</li>
+        <li><b>Depuis l'habitacle</b> : tirez une fois le bouton du hayon pour l'ouvrir.</li>
+        <li><b>Fermer et verrouiller en même temps</b> : voiture éteinte et hayon ouvert, appuyez sur le bouton de verrouillage de la clé. Le hayon se ferme, la voiture se verrouille et l'alarme s'active.</li>
+      </ul>
+      <p><b>Régler la hauteur d'ouverture</b> (utile dans un garage bas) : arrêtez le hayon à la hauteur voulue, puis maintenez le bouton intérieur du hayon <b>plus de 3 secondes</b>. Un bip d'une seconde confirme la mémorisation.</p>
+      <div class="warn">Le hayon a un anti-pincement, mais ne vous y fiez pas : surveillez les mains et les enfants. Retirez la neige ou la glace avant d'ouvrir, car le poids peut le faire redescendre.</div>
+      <p>En cas de panne, une trappe à l'intérieur du hayon donne accès à un levier de déverrouillage de secours.</p>`,
+      k: "coffre hayon hauteur ouverture bip" },
+    { t: "Verrouillage centralisé & sécurité enfants", h: `
+      <ul>
+        <li>Le bouton de verrouillage central est sur la porte conducteur. Une fois verrouillées, les portes ne s'ouvrent plus de l'extérieur. De l'intérieur, il faut tirer la poignée une fois pour déverrouiller, puis une deuxième fois pour ouvrir.</li>
+        <li>Les portes se verrouillent automatiquement en roulant, et se déverrouillent toutes seules en cas de choc.</li>
+        <li><b>Sécurité enfants</b> : un petit loquet sur la tranche des portes arrière. Quand il est verrouillé, la porte ne s'ouvre que par la poignée extérieure.</li>
+        <li><b>Bouton de verrouillage des vitres</b> sur la porte conducteur (voyant rouge) : il bloque les commandes des vitres arrière.</li>
+      </ul>`,
+      k: "enfants loquet verrouillage central vitres arrière" },
+    { t: "Alarme antivol", h: `
+      <ol>
+        <li>Éteignez la voiture et faites sortir tout le monde.</li>
+        <li>Verrouillez. Le témoin antivol reste fixe environ <b>10 s</b>, puis se met à clignoter : l'alarme est armée.</li>
+      </ol>
+      <p>L'alarme se déclenche (klaxon et clignotants) si une porte, le hayon ou le capot est ouvert sans la clé, ou si on tente de démarrer sans la clé. Pour la couper, déverrouillez avec la clé.</p>
+      <div class="note">Ne laissez personne dans la voiture une fois l'alarme armée : ouvrir une porte de l'intérieur la déclencherait.</div>`,
+      k: "alarme antivol vol" }
+  ]
+},
+{
+  id: "dm", title: "Modes hybrides DM", sub: "EV, HEV, ECO/NORMAL/SPORT, MAX EV", color: "#34d399",
+  icon: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  topics: [
+    { t: "EV ou HEV : quelle différence ?", h: `
+      <p>Le SEAL U DM-i combine une batterie, un ou deux moteurs électriques et un moteur essence de 1,5 L. Deux grands modes :</p>
+      <ul>
+        <li><b>EV (100 % électrique)</b> : seule la batterie fait avancer la voiture. C'est silencieux, sans émission, et le coût au km est le plus bas.</li>
+        <li><b>HEV (hybride)</b> : la voiture choisit seule la meilleure combinaison. Elle roule en électrique tant que la batterie est bien chargée et que vous demandez peu de puissance. L'essence démarre pour recharger la batterie (fonctionnement « série ») ou pour entraîner directement les roues à vitesse moyenne ou élevée (fonctionnement « parallèle »).</li>
+      </ul>
+      <p>Le principe : l'électrique pour la ville et les basses vitesses, l'essence pour les vitesses élevées.</p>
+      <div class="note">Même en mode EV, la voiture peut basculer seule en HEV : forte accélération, vitesse élevée, côte, froid ou chaleur intense, batterie basse, ou entretien du moteur nécessaire. Par grand froid ou forte chaleur, BYD conseille plutôt le mode HEV.</div>`,
+      k: "électrique hybride ev hev série parallèle" },
+    { t: "Changer de mode : les deux leviers", h: `
+      <p>À côté du sélecteur de vitesses se trouvent deux commandes :</p>
+      <ul>
+        <li><b>Levier EV/HEV</b> : <b>poussez vers l'avant</b> pour EV, <b>tirez vers l'arrière</b> pour HEV. Le voyant EV ou HEV s'allume au tableau de bord.</li>
+        <li><b>Levier MODE</b> : chaque impulsion fait défiler les modes de conduite. Le mode actif s'affiche au tableau de bord.</li>
+      </ul>
+      <table>
+        <tr><th>Mode</th><th>À quoi il sert</th></tr>
+        <tr><td><b>ÉCO</b></td><td>Consommation minimale (électricité ou essence)</td></tr>
+        <tr><td><b>NORMAL</b></td><td>Équilibre entre confort et consommation</td></tr>
+        <tr><td><b>SPORT</b></td><td>Réponse et puissance maximales</td></tr>
+        <tr><td><b>Neige</b></td><td>Routes mouillées, enneigées ou glissantes</td></tr>
+      </table>
+      <p>Les deux réglages se combinent : EV-ÉCO, HEV-SPORT, etc.</p>`,
+      k: "levier mode eco normal sport neige" },
+    { t: "Mode MAX EV (rester en électrique)", h: `
+      <p>Pour forcer la voiture à rester en électrique le plus longtemps possible, <b>poussez le levier EV/HEV vers l'avant et maintenez-le 3 secondes</b>. Le voyant EV devient <b>bleu</b>.</p>
+      <ul>
+        <li>La puissance disponible est un peu bridée dans ce mode.</li>
+        <li>Quand la batterie arrive au niveau bas, la voiture repasse seule en <b>HEV-ÉCO</b>.</li>
+      </ul>`,
+      k: "max ev bleu électrique forcé" },
+    { t: "Modes tout-terrain (version 4 roues motrices)", h: `
+      <p>Sur la version <b>4WD</b>, le levier MODE propose en plus :</p>
+      <table>
+        <tr><th>Mode</th><th>Terrain</th></tr>
+        <tr><td><b>Neige / gravier / herbe</b></td><td>Sol ferme recouvert d'une couche glissante : neige, glace, herbe, gravillons</td></tr>
+        <tr><td><b>Sable</b></td><td>Sol mou et sec (plage, dunes) ou gravier épais</td></tr>
+        <tr><td><b>Boue / ornière</b></td><td>Chemins boueux, défoncés, sable mouillé profond</td></tr>
+      </table>
+      <p>En traction, la voiture choisit seule entre 2 et 4 roues motrices, en électrique comme en hybride.</p>
+      <div class="note">Si la voiture « patine sur place » dans le sable mou ou la neige, couper l'ESC peut aider à se dégager. Rallumez-le dès que c'est passé.</div>`,
+      k: "4wd 4x4 sable boue ornière gravier herbe" },
+    { t: "Régler le niveau de batterie conservé (SOC)", h: `
+      <p>En mode hybride, vous pouvez choisir le <b>niveau de batterie à conserver</b>. La voiture se débrouille pour rester autour de cette valeur, en rechargeant avec le moteur essence si besoin.</p>
+      <p>Chemin : faites glisser la barre d'état en haut de l'écran, ou allez dans <span class="path">Nouvelle énergie → Gestionnaire d'énergie</span>.</p>
+      <ul>
+        <li><b>Valeur haute</b> : utile si vous ne pourrez pas recharger à l'arrivée, ou pour garder de l'électrique pour la ville en fin de trajet.</li>
+        <li>La valeur est mémorisée. Si l'écart avec le niveau actuel est grand, il faut du temps pour l'atteindre.</li>
+        <li>La voiture peut ajuster seule cette consigne selon l'altitude ou les conditions.</li>
+      </ul>
+      <div class="note">À l'arrêt sur P (en HEV), si la batterie descend trop bas, le moteur peut démarrer tout seul pour la recharger. C'est normal, et le régime est alors différent du ralenti habituel.</div>`,
+      k: "soc batterie gestionnaire énergie niveau charge maintien" },
+    { t: "Frein moteur électrique (récupération)", h: `
+      <p>Quand vous lâchez l'accélérateur, le moteur électrique freine la voiture et recharge la batterie. L'intensité se choisit dans l'écran : <b>Standard</b> ou <b>Élevé</b>. Le choix est mémorisé.</p>
+      <div class="note">Ne changez pas ce réglage à grande vitesse : la variation de décélération peut surprendre.</div>
+      <p>Au démarrage, si la batterie est bien chargée, la voiture se met d'elle-même en EV. Si elle l'est moyennement, elle reprend le dernier mode utilisé.</p>`,
+      k: "régénération récupération freinage décélération standard élevé" },
+    { t: "Rodage (premiers kilomètres)", h: `
+      <ul>
+        <li>Évitez les freinages d'urgence pendant les <b>300 premiers km</b>.</li>
+        <li>Pas d'excès de vitesse, et variez votre allure (ne restez pas longtemps à vitesse constante).</li>
+        <li>Pendant le rodage, roulez <b>au moins la moitié du temps en mode HEV</b>, pour que le moteur essence se rode aussi.</li>
+        <li>Pas de remorque pendant le rodage.</li>
+      </ul>`,
+      k: "rodage neuf 300 km" }
+  ]
+},
+{
+  id: "charge", title: "Recharge & batterie", sub: "Prise, borne, programmation, V2L", color: "#facc15",
+  icon: '<path d="M7 2v5M13 2v5M5 7h10v4a5 5 0 0 1-10 0V7Zm5 9v6"/>',
+  topics: [
+    { t: "Recharger sur une prise domestique", h: `
+      <ol>
+        <li>Branchez le chargeur portable sur la prise. Le voyant rouge du boîtier s'allume.</li>
+        <li>Déverrouillez la voiture, puis <b>appuyez sur la trappe de charge</b> : elle s'ouvre seule.</li>
+        <li>Ouvrez la partie haute du cache de protection, laissez la partie basse fermée.</li>
+        <li>Enfoncez bien le pistolet. Le voyant de connexion s'allume au tableau de bord et le témoin vert du chargeur clignote.</li>
+        <li>La durée restante s'affiche au combiné.</li>
+      </ol>
+      <p>BYD recommande une <b>ligne dédiée 230 V / 10 A</b>, avec une vraie prise de terre. Pas de rallonge multiprise abîmée, et ne laissez pas le câble enroulé pendant la charge (il chauffe).</p>
+      <p><b>Pour arrêter</b> : la charge s'arrête seule une fois pleine. Pour la couper avant, déverrouillez la voiture (clé ou microrupteur) puis retirez le pistolet. Refermez le cache puis la trappe.</p>`,
+      k: "prise domestique 230v chargeur portable câble" },
+    { t: "Recharger sur une borne publique", h: `
+      <ul>
+        <li><b>Borne AC</b> (courant alternatif) : même principe que la prise.</li>
+        <li><b>Borne rapide DC</b> : selon la version. Voiture éteinte, ouvrez la trappe et le cache, branchez le connecteur de la borne puis lancez la charge depuis la borne. Elle s'arrête d'elle-même à la fin.</li>
+      </ul>
+      <p>La voiture peut être chargée dans n'importe quelle position d'alimentation, mais elle ne démarre pas tant qu'un câble est branché. Il est plus prudent de l'éteindre avant.</p>
+      <div class="note">En fin de charge, la voiture équilibre les cellules de la batterie, ce qui allonge un peu la durée. La puissance peut aussi varier quand la batterie se réchauffe ou se refroidit. Le ventilateur et la clim peuvent tourner, c'est normal.</div>`,
+      k: "borne publique dc rapide ac" },
+    { t: "Programmer la recharge (heures creuses)", h: `
+      <p>Par défaut, la charge démarre dès qu'on branche. Pour la programmer :</p>
+      <ol>
+        <li>Ouvrez la page <b>Charge intelligente</b> depuis l'écran, ou dites « Hi BYD, turn on the Smart Charging ».</li>
+        <li>Passez la <b>réservation de charge</b> sur ON.</li>
+        <li>Choisissez l'<b>heure de début</b> et les jours de répétition, puis validez avec OK.</li>
+      </ol>
+      <p>Vous pouvez toujours lancer une charge immédiate ponctuelle, sans effacer le programme.</p>
+      <div class="note">La programmation côté voiture est prévue pour les bornes AC BYD. Sur une autre borne, vérifiez qu'elle accepte la programmation venant du véhicule. Si la batterie est très basse, la voiture recharge d'abord un minimum avant d'attendre l'heure programmée.</div>`,
+      k: "programmation heures creuses charge intelligente réservation" },
+    { t: "Verrou antivol du câble", h: `
+      <p>Le pistolet peut être verrouillé dans la prise pour éviter le vol du câble. Le réglage est désactivé par défaut. Chemin : <span class="path">Nouvelle énergie → Port de charge → Paramètres de verrouillage antivol</span>.</p>
+      <table>
+        <tr><th>Mode</th><th>Comportement</th></tr>
+        <tr><td><b>Désactivé</b></td><td>Le câble se libère quand la voiture est déverrouillée, et automatiquement en fin de charge</td></tr>
+        <tr><td><b>Intelligent</b></td><td>Verrouillé pendant la charge, libéré une fois la batterie pleine</td></tr>
+        <tr><td><b>Activé</b></td><td>Toujours verrouillé : il faut déverrouiller la voiture pour le retirer</td></tr>
+      </table>
+      <p>Après un déverrouillage, vous avez <b>30 secondes</b> pour retirer le pistolet, sinon il se reverrouille.</p>
+      <p><b>Câble bloqué ?</b> Réessayez plusieurs fois. En dernier recours, il existe une tirette de secours dans le coffre, sur la garniture droite : décrochez le clip et tirez le câble vers le haut.</p>`,
+      k: "antivol câble bloqué déverrouillage urgence pistolet" },
+    { t: "Alimenter un appareil (V2L)", h: `
+      <p>Selon la version, la voiture peut servir de <b>prise électrique</b> pour un appareil extérieur (camping, outils…) grâce à l'adaptateur V2L branché sur la prise de charge.</p>
+      <ol>
+        <li>Vérifiez que la charge est arrêtée et que le verrou antivol du câble est désactivé.</li>
+        <li>Branchez l'adaptateur V2L dans la prise de charge.</li>
+        <li>Appuyez sur son bouton et attendez quelques secondes. Quand le voyant de sortie reste allumé, la prise est utilisable.</li>
+      </ol>
+      <ul>
+        <li>Durée par défaut d'une session : <b>5 heures</b>, réglable dans <span class="path">Nouvelle énergie → Paramètres de décharge</span>.</li>
+        <li>Si la batterie baisse trop, le moteur essence peut démarrer pour produire du courant. Voiture éteinte, il faut avoir activé l'option correspondante. <b>N'utilisez jamais le V2L dans un local fermé.</b></li>
+        <li>Si l'appareil demande trop de puissance, la sortie se coupe : réduisez la charge et rebranchez.</li>
+      </ul>`,
+      k: "v2l décharge prise appareil camping" },
+    { t: "Prendre soin de la batterie", h: `
+      <ul>
+        <li>Température idéale de la batterie : environ <b>25 °C</b>. Elle <b>ne charge pas</b> sous −30 °C ni au-dessus de 60 °C. Utilisation conseillée au-dessus de −20 °C.</li>
+        <li>Par temps froid, un chauffage de batterie se met en route pour accélérer la charge. Si possible, chargez au garage l'hiver, et à l'ombre l'été.</li>
+        <li><b>Faites une charge complète en AC régulièrement</b> : BYD conseille au moins une fois par semaine.</li>
+        <li>Au moins tous les <b>6 mois</b>, faites un cycle complet (charge pleine puis décharge) pour recalibrer l'affichage.</li>
+        <li>Pour une immobilisation de plus de <b>7 jours</b>, laissez la batterie entre <b>40 et 60 %</b>.</li>
+        <li>L'autonomie électrique baisse un peu avec les années, c'est normal. Si la baisse vous paraît anormale, faites-la contrôler.</li>
+      </ul>`,
+      k: "batterie lfp entretien autonomie stockage hiver calibrage" },
+    { t: "La petite batterie 12 V", h: `
+      <p>Elle alimente l'électronique. Quand elle faiblit, la grande batterie la recharge automatiquement, et le moteur essence peut démarrer brièvement si besoin. Inutile de la débrancher pour un stationnement long.</p>
+      <div class="note">Cette recharge automatique peut faire baisser un peu l'autonomie électrique affichée, même voiture garée. C'est normal.</div>
+      <p>Si elle est à plat, voir la fiche dédiée dans <b>En cas de panne</b>.</p>`,
+      k: "12v batterie auxiliaire" }
+  ]
+},
+{
+  id: "conduite", title: "Démarrer & conduire", sub: "Démarrage, vitesses, frein de parking, Auto Hold", color: "#a78bfa",
+  icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4 15l6-2M20 15l-6-2"/>',
+  topics: [
+    { t: "Démarrer et éteindre", h: `
+      <ol>
+        <li>La clé doit être dans l'habitacle, pas posée contre une pièce métallique ni à côté d'un téléphone.</li>
+        <li>Sélecteur sur <b>P</b> (ou N).</li>
+        <li><b>Pied sur le frein</b>, puis appuyez sur <b>START/STOP</b>. Le voyant <b>OK</b> indique que la voiture est prête à rouler, même sans bruit de moteur.</li>
+      </ol>
+      <p><b>Démarrage d'urgence</b> : si la voiture ne réagit pas alors que la clé est à bord, maintenez START/STOP <b>plus de 15 secondes</b>.</p>
+      <p><b>Pour éteindre</b> : à l'arrêt, appuyez sur <b>P</b> puis sur START/STOP. Le frein de parking se serre automatiquement.</p>
+      <div class="warn">Voyant OK allumé = la voiture peut avancer, même en silence. Appuyez toujours sur P et éteignez avant de sortir. N'appuyez jamais sur START/STOP en roulant.</div>`,
+      k: "démarrer start stop ok éteindre" },
+    { t: "Le sélecteur de vitesses", h: `
+      <ul>
+        <li><b>D</b> pour avancer, <b>R</b> pour reculer (seulement à l'arrêt complet), <b>N</b> pour le point mort (remorquage, arrêt bref). <b>P</b> est un bouton à part.</li>
+        <li>Pour quitter P vers D ou R, il faut <b>appuyer sur le frein</b>.</li>
+        <li>Le levier revient au centre après chaque mouvement. Relâchez-le, ne le gardez pas en main.</li>
+        <li>Appuyez sur P uniquement à l'arrêt complet.</li>
+      </ul>
+      <div class="note">En D ou R, la voiture avance doucement toute seule si vous lâchez le frein, comme une boîte automatique.</div>`,
+      k: "boîte vitesse p r n d marche arrière" },
+    { t: "Frein de stationnement électrique (EPB)", h: `
+      <ul>
+        <li><b>Serrage automatique</b> : en passant sur P, ou en éteignant la voiture.</li>
+        <li><b>Desserrage automatique</b> : en D ou R, il suffit d'accélérer doucement.</li>
+        <li><b>À la main</b> : tirez le bouton EPB vers le haut pour serrer. Pour desserrer, pied sur le frein et appuyez dessus.</li>
+      </ul>
+      <p>Un léger bruit de moteur au serrage ou au desserrage est normal. Si le bouton P ne répond plus, un mode de secours existe : <span class="path">État du véhicule → Révision → Mode EPB remorquage</span>.</p>
+      <div class="note">En cas d'urgence absolue (pédale de frein inefficace), maintenir le bouton EPB tiré en roulant freine la voiture.</div>`,
+      k: "frein à main parking epb" },
+    { t: "Auto Hold (AVH) : maintien à l'arrêt", h: `
+      <p>Pratique dans les bouchons et aux feux : la voiture reste immobile sans garder le pied sur le frein.</p>
+      <ol>
+        <li>Activez la fonction AVH (elle est désactivée par défaut à chaque démarrage). Conditions : ceinture conducteur bouclée, porte fermée, voiture démarrée. Le voyant <b>blanc</b> indique qu'il est en veille.</li>
+        <li>Arrêtez-vous en <b>appuyant franchement</b> sur le frein : le voyant passe au <b>vert</b> et vous pouvez lâcher la pédale.</li>
+        <li>Accélérez pour repartir.</li>
+      </ol>
+      <p>Au-delà de <b>10 minutes</b> d'arrêt, le frein de parking électrique prend le relais.</p>`,
+      k: "auto hold avh maintien arrêt feu bouchon" },
+    { t: "Carburant", h: `
+      <ul>
+        <li>Essence <b>sans plomb 95 minimum</b>, avec au plus <b>10 % d'éthanol (E10)</b>. Jamais d'essence au plomb. Les dégâts causés par un mauvais carburant ne sont pas couverts par la garantie.</li>
+        <li>Le réservoir est sous pression : appuyez sur le bouton d'ouverture de la trappe et attendez avant d'ouvrir. Un léger sifflement au dévissage est normal.</li>
+        <li>Après le plein, vérifiez que le bouchon est bien vissé et la trappe fermée.</li>
+      </ul>
+      <div class="note">Si vous roulez presque toujours en électrique, faites quand même tourner le moteur essence de temps en temps (trajets en HEV), notamment par temps froid.</div>`,
+      k: "essence sp95 e10 plein réservoir trappe" },
+    { t: "Tracter une remorque", h: `
+      <table>
+        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
+        <tr><td>Remorque freinée</td><td><b>750 kg</b></td><td><b>1 300 kg</b></td></tr>
+        <tr><td>Remorque non freinée</td><td>750 kg</td><td>750 kg</td></tr>
+        <tr><td>Charge sur la boule</td><td>150 kg</td><td>150 kg</td></tr>
+      </table>
+      <ul>
+        <li>Avec une remorque, la vitesse est limitée à <b>100 km/h</b> et les pneus arrière doivent être gonflés d'au moins <b>+0,2 bar</b>.</li>
+        <li>Pente maximale en montée : <b>12 %</b>.</li>
+        <li>Pas de remorque pendant le rodage. Pas de remorque à frein électromagnétique.</li>
+        <li>L'ESC détecte le balancement de la remorque et freine pour le corriger.</li>
+      </ul>`,
+      k: "remorque attelage tractage caravane poids" },
+    { t: "Eau, hiver, garage : précautions", h: `
+      <ul>
+        <li><b>Route inondée</b> : coupez la clim, roulez lentement et régulièrement. L'eau ne doit jamais dépasser le bas de la carrosserie. Si l'eau a dépassé le seuil des portes, faites contrôler la partie haute tension.</li>
+        <li>Après un passage dans l'eau ou un lavage, les freins peuvent être mouillés : freinez doucement quelques fois pour les sécher.</li>
+        <li><b>Hiver</b> : antigel et lave-glace adaptés, batterie 12 V en bon état. Contre une serrure gelée, utilisez un dégivrant (pas d'eau chaude).</li>
+        <li><b>Garage fermé</b> : le moteur essence peut démarrer seul. Ne laissez pas la voiture en marche dans un garage fermé (risque de monoxyde de carbone).</li>
+      </ul>`,
+      k: "eau inondation gué hiver froid garage monoxyde co" }
+  ]
+},
+{
+  id: "adas", title: "Aides à la conduite", sub: "Régulateur, maintien de voie, angles morts…", color: "#fb7185",
+  icon: '<path d="M4 20 8 4M20 20 16 4M12 6v2M12 11v2M12 16v2"/>',
+  topics: [
+    { t: "Tableau récapitulatif des vitesses", h: `
+      <table>
+        <tr><th>Aide</th><th>Fonctionne de…</th></tr>
+        <tr><td>Régulateur adaptatif (ACC)</td><td>0 à 150 km/h (consigne 30 à 150)</td></tr>
+        <tr><td>Régulateur intelligent (ICC)</td><td>0 à 120 km/h, lignes visibles</td></tr>
+        <tr><td>Limiteur intelligent (ISLC)</td><td>30 à 150 km/h</td></tr>
+        <tr><td>Alerte de sortie de voie (LDA)</td><td>60 à 150 km/h</td></tr>
+        <tr><td>Maintien d'urgence (ELKA)</td><td>50 à 150 km/h</td></tr>
+        <tr><td>Angles morts (BSD)</td><td>15 à 150 km/h</td></tr>
+        <tr><td>Trafic arrière (RCTA)</td><td>marche arrière &lt; 15 km/h</td></tr>
+        <tr><td>Freinage trafic arrière (RCTB)</td><td>marche arrière &lt; 9 km/h</td></tr>
+        <tr><td>Risque de choc arrière (RCW)</td><td>5 à 146 km/h</td></tr>
+        <tr><td>Feux de route auto (HMA)</td><td>au-dessus de 35 km/h</td></tr>
+        <tr><td>Radars de stationnement</td><td>jusqu'à 10 km/h</td></tr>
+        <tr><td>Aide à la descente (HDC)</td><td>11 à 38 km/h</td></tr>
+      </table>
+      <p>La plupart se règlent dans <span class="path">ADAS</span> (onglets <i>Aide à la conduite</i> et <i>Sécurité active</i>).</p>
+      <div class="warn">Ces systèmes aident, ils ne conduisent pas à votre place. Pluie, neige, soleil rasant, capteurs sales ou lignes effacées peuvent les rendre inefficaces.</div>`,
+      k: "vitesse tableau récapitulatif adas" },
+    { t: "Régulateur de vitesse adaptatif (ACC)", h: `
+      <p>Il garde une vitesse choisie et ralentit tout seul derrière le véhicule qui précède, jusqu'à l'arrêt si nécessaire.</p>
+      <p><b>Boutons à gauche du volant :</b></p>
+      <ul>
+        <li><b>Bouton régulateur</b> : allume ou éteint le système (il passe en veille).</li>
+        <li><b>−/SET</b> : enregistre la vitesse actuelle (minimum 30 km/h), puis la baisse.</li>
+        <li><b>+/RES</b> : reprend la dernière vitesse, puis l'augmente. Un appui long fait varier en continu.</li>
+        <li><b>Distance − / +</b> : écart avec la voiture de devant.</li>
+      </ul>
+      <p>Conditions : ceinture conducteur bouclée, portes, coffre et capot fermés, frein de parking desserré, rapport D, ESC actif.</p>
+      <p>Vous pouvez accélérer par-dessus à tout moment. Un appui sur le frein désactive le régulateur.</p>`,
+      k: "acc régulateur adaptatif distance set res" },
+    { t: "Régulateur intelligent (ICC) : centrage dans la voie", h: `
+      <p>C'est l'ACC avec en plus un <b>maintien au centre de la voie</b> (volant assisté), de 0 à 120 km/h.</p>
+      <ul>
+        <li>Activez d'abord l'ACC, puis appuyez sur le bouton ICC du volant.</li>
+        <li>Il faut des lignes nettes des deux côtés. Sans lignes, il ne garde que la vitesse : son voyant devient gris.</li>
+        <li><b>Gardez les mains sur le volant.</b> Si vous les lâchez trop longtemps, le système vous alerte puis se coupe.</li>
+      </ul>`,
+      k: "icc centrage voie autopilote semi-autonome" },
+    { t: "Freinage d'urgence & alerte de collision", h: `
+      <p>Le <b>PCW</b> vous prévient d'un risque de collision à l'avant : son, message, puis petits coups de frein. Si vous ne réagissez pas, l'<b>AEB</b> freine automatiquement pour éviter le choc ou en réduire la gravité.</p>
+      <p>Réglage : <span class="path">ADAS → Sécurité active</span>. Activé par défaut à chaque démarrage.</p>
+      <p>Il existe aussi une alerte et un freinage pour le trafic qui croise <b>devant</b> (FCTA/FCTB) et <b>derrière</b> en marche arrière (RCTA/RCTB).</p>
+      <div class="note">Après un choc, un pare-brise remplacé ou un réglage de géométrie, faites recalibrer le radar et la caméra avant chez BYD.</div>`,
+      k: "aeb pcw freinage urgence collision fcta rcta" },
+    { t: "Maintien de voie (LDA / ELKA)", h: `
+      <ul>
+        <li><b>LDA</b>, de 60 à 150 km/h : vous alerte, ou corrige légèrement le volant, si vous sortez de votre voie sans clignotant.</li>
+        <li><b>ELKA</b>, de 50 à 150 km/h : correction plus énergique si vous allez mordre le bas-côté ou dériver vers un véhicule en face.</li>
+      </ul>`,
+      k: "lda elka ligne voie sortie franchissement" },
+    { t: "Angles morts & ouverture de porte", h: `
+      <ul>
+        <li><b>BSD</b> : un voyant s'allume dans le rétroviseur quand un véhicule est dans votre angle mort (de 15 à 150 km/h).</li>
+        <li><b>DOW</b> : à l'arrêt, prévient si un vélo ou une voiture arrive au moment d'ouvrir une porte.</li>
+        <li><b>RCW</b> : allume les feux de détresse si un véhicule arrive trop vite par l'arrière.</li>
+      </ul>
+      <p>Les radars sont dans le pare-chocs arrière : gardez-le propre (boue, neige).</p>`,
+      k: "angle mort bsd dow rcw rétroviseur" },
+    { t: "Panneaux et limiteur intelligent (TSR / ISLC)", h: `
+      <ul>
+        <li><b>TSR</b> : la caméra lit les panneaux de limitation et affiche la limite au combiné.</li>
+        <li><b>ISLC</b>, de 30 à 150 km/h, avec l'ACC actif : quand une nouvelle limite est détectée, la voiture propose d'y caler le régulateur. Vous confirmez avec le levier du régulateur. Chemin : <span class="path">Aide à la conduite → TSR → ISLC</span>.</li>
+      </ul>
+      <div class="note">Le système ne lit que les panneaux de vitesse et peut se tromper. C'est toujours vous qui êtes responsable de votre vitesse.</div>`,
+      k: "panneau limitation vitesse tsr islc" },
+    { t: "Caméra 360° & radars de stationnement", h: `
+      <ul>
+        <li>La <b>vue panoramique</b> (selon version) s'affiche en marche arrière ou via le bouton du volant. Touchez deux fois une vue avant ou arrière pour un angle de 180°. L'icône radar ajoute les alertes d'obstacles.</li>
+        <li>Les <b>radars</b> signalent les obstacles par un bip et à l'écran (portée d'environ 1,2 m au centre et 0,6 m dans les angles). Ils se coupent au-delà de 10 km/h.</li>
+      </ul>
+      <div class="note">Les radars repèrent mal les objets fins (grillage, câble), bas ou absorbants (neige, mousse). Regardez toujours autour.</div>`,
+      k: "caméra 360 panoramique radar recul stationnement" },
+    { t: "Fatigue, enfants oubliés, son piéton", h: `
+      <ul>
+        <li><b>Alerte de fatigue (DAW)</b> : analyse votre conduite (volant, freinage, changements de voie) et vous suggère une pause.</li>
+        <li><b>Détection d'enfant à bord (CPD)</b> : si une présence est détectée dans la voiture verrouillée, clignotants et klaxon se déclenchent dans les 10 s. Sans réaction, la clim démarre 3 minutes plus tard, pour environ 30 minutes. Choix possibles : ON, OFF ou Delay (report de 5 min) pour le trajet en cours.</li>
+        <li><b>Son piéton (AVAS)</b> : en électrique, la voiture émet un son à basse vitesse et le coupe au-dessus de 30 km/h.</li>
+        <li><b>Feux de route automatiques (HMA)</b> : commodo sur AUTO, au-dessus de 35 km/h, bascule entre code et phare selon la circulation.</li>
+      </ul>`,
+      k: "fatigue daw enfant cpd avas son piéton hma feux route auto" }
+  ]
+},
+{
+  id: "voyants", title: "Voyants du tableau de bord", sub: "Que faire quand un voyant s'allume", color: "#f97316",
+  icon: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17v.5"/>',
+  topics: [
+    { t: "Comment lire ce guide des voyants", h: `
+      <p>Au démarrage, beaucoup de voyants s'allument quelques secondes pour un <b>auto-test</b>, puis s'éteignent. C'est normal. Ce qui compte, c'est un voyant qui <b>reste allumé</b> ou qui <b>s'allume en roulant</b>.</p>
+      <div class="lvl r"><b>ROUGE</b> : arrêtez-vous dès que possible en sécurité.</div>
+      <div class="lvl o"><b>ORANGE</b> : vous pouvez continuer prudemment, mais faites contrôler rapidement.</div>
+      <div class="lvl g"><b>VERT / BLANC / BLEU</b> : simple information.</div>`,
+      k: "couleur rouge orange signification" },
+    { t: "Arrêt immédiat", lvl: "r", h: `
+      <ul>
+        <li><b>Pression d'huile basse</b> (burette) : garez-vous et coupez le moteur. Ne roulez pas, même sur quelques mètres. Un clignotement bref au ralenti ou après un freinage brusque peut être normal.</li>
+        <li><b>Surchauffe du moteur ou du liquide de refroidissement</b> : arrêtez-vous et laissez refroidir. Voir la fiche « Surchauffe » dans <b>En cas de panne</b>.</li>
+        <li><b>Freinage</b> (niveau de liquide bas ou défaut) : roulez le moins possible et appelez l'assistance.</li>
+        <li><b>ABS et frein de parking allumés ensemble</b> : le freinage peut devenir instable. Arrêtez-vous et appelez.</li>
+        <li><b>Direction</b> : garez-vous et appelez. Si c'est une surchauffe de l'assistance (après de nombreuses manœuvres), le volant redevient normal après environ 10 min de repos.</li>
+        <li><b>Batterie haute tension : défaut ou surchauffe</b>, et <b>défaillance du groupe motopropulseur</b> : évitez de rouler et contactez BYD.</li>
+        <li><b>Airbag (SRS)</b> : s'il reste allumé ou s'allume en roulant, les airbags risquent de ne pas fonctionner. Faites contrôler sans attendre.</li>
+      </ul>`,
+      k: "huile surchauffe frein direction airbag srs batterie haute tension groupe motopropulseur" },
+    { t: "Garage rapidement", lvl: "o", h: `
+      <ul>
+        <li><b>ABS seul</b> : le freinage normal fonctionne, mais les roues peuvent se bloquer lors d'un freinage fort. Gardez plus de distance.</li>
+        <li><b>ESC allumé fixe</b> : le contrôle de stabilité ne fonctionne plus. Conduisez en douceur.</li>
+        <li><b>Moteur ou émissions</b> : un système moteur est en défaut. Continuer longtemps peut l'abîmer.</li>
+        <li><b>Pression des pneus</b> : vérifiez et regonflez. Une valeur en rouge au combiné indique un pneu qui se dégonfle vite : arrêtez-vous.</li>
+        <li><b>Système 12 V / charge</b> : coupez la clim et le ventilateur, puis allez au garage le plus proche.</li>
+        <li><b>Phares</b> (orange) : une ampoule ou un phare est en défaut.</li>
+        <li><b>Clé intelligente</b> : clé non détectée, ou pile faible si le voyant s'allume alors que la clé est à bord.</li>
+        <li><b>Filtre à particules (GPF) jaune</b> : contactez le garage vite, sinon le filtre peut s'abîmer définitivement.</li>
+        <li><b>Alarme principale</b> (triangle) : lisez le message affiché au combiné.</li>
+        <li><b>Carburant bas</b> et <b>batterie haute tension faible</b> : faites le plein ou rechargez.</li>
+      </ul>`,
+      k: "abs esc moteur pneus tpms 12v phare clé gpf filtre carburant" },
+    { t: "Simple information", lvl: "g", h: `
+      <ul>
+        <li><b>OK</b> : la voiture est prête à rouler.</li>
+        <li><b>EV / HEV</b>, <b>ÉCO / NORMAL / SPORT / Neige…</b> : le mode en cours. EV en bleu = MAX EV.</li>
+        <li><b>ESC qui clignote</b> en roulant : le système corrige une glissade, il fonctionne. Levez le pied.</li>
+        <li><b>ESC OFF</b> : vous avez coupé l'ESC (bouton « ESC OFF »). Il se rallume avec le même bouton.</li>
+        <li><b>GPF vert</b> : le filtre à particules a besoin de se nettoyer. Roulez à vitesse moyenne ou élevée sur quelques kilomètres, le voyant s'éteindra.</li>
+        <li><b>Auto Hold</b> blanc (veille) ou vert (actif), <b>ACC / ICC</b>, <b>câble de charge connecté</b>, <b>décharge (V2L)</b>, <b>feux</b> et clignotants.</li>
+      </ul>`,
+      k: "ok ev hev esc clignote gpf vert auto hold information" }
+  ]
+},
+{
+  id: "confort", title: "Commandes & confort", sub: "Feux, essuie-glaces, clim, volant, e-Call", color: "#22d3ee",
+  icon: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  topics: [
+    { t: "Feux", h: `
+      <ul>
+        <li>La <b>molette</b> au bout du commodo gauche sélectionne : arrêt, feux de position, <b>AUTO</b> et feux de croisement.</li>
+        <li><b>Feux de route</b> : poussez le commodo vers l'avant. <b>Appel de phare</b> : tirez-le vers vous.</li>
+        <li><b>Antibrouillard arrière</b> : seconde molette, feux de croisement allumés.</li>
+        <li><b>Clignotants</b> : vers le haut pour la droite, vers le bas pour la gauche.</li>
+        <li><b>Hauteur des phares</b> : de 0 (voiture vide, le plus haut) à 5 (voiture très chargée, le plus bas).</li>
+      </ul>
+      <p><b>Follow me home</b> : les phares restent allumés environ 10 s après votre départ. La durée se règle dans <span class="path">Paramètres du véhicule → Éclairage et ambiance</span>.</p>`,
+      k: "phares feux croisement route antibrouillard clignotant hauteur" },
+    { t: "Essuie-glaces", h: `
+      <ul>
+        <li>Commodo droit : <b>arrêt</b>, <b>intermittent/auto</b>, <b>lent</b> et <b>rapide</b>, plus un balayage unique.</li>
+        <li><b>Lave-glace</b> : tirez le commodo vers vous.</li>
+        <li><b>Lunette arrière</b> : avec la molette au bout du commodo.</li>
+        <li><b>Mode automatique</b> (capteur de pluie) : s'active depuis les Paramètres du véhicule.</li>
+      </ul>
+      <div class="note">Utilisez un vrai liquide lave-glace, avec antigel en hiver. L'eau seule ou un détergent peuvent abîmer la pompe.</div>`,
+      k: "essuie glace pluie lave glace arrière" },
+    { t: "Volant : boutons et réglages", h: `
+      <ul>
+        <li><b>À gauche</b> : régulateur (ACC/ICC), vitesse et distance.</li>
+        <li><b>À droite</b> : molette multimédia et menus du combiné, téléphone, commande vocale et un <b>bouton personnalisable</b>. Appui long pour choisir sa fonction : rotation de l'écran, photo dashcam ou verrouillage.</li>
+        <li><b>Volant chauffant</b> (selon version) : se coupe tout seul après 30 minutes.</li>
+        <li><b>Direction plus ferme</b> : choisissez le mode <b>Sport</b> dans <span class="path">Paramètres du véhicule → Châssis intelligent</span>. C'est conseillé si le volant vous paraît trop léger sur autoroute.</li>
+        <li>Le bouton <b>ODO/TRIP</b> fait défiler les compteurs : totalisateur, trajets A et B, trajet HEV, trajet EV.</li>
+      </ul>`,
+      k: "volant boutons chauffant direction sport confort trip compteur" },
+    { t: "Climatisation", h: `
+      <ul>
+        <li>Les commandes sont dans l'écran : AUTO, A/C, dégivrage avant et arrière, recyclage ou air frais, ventilation, bi-zone, sièges chauffants et ventilés (selon version).</li>
+        <li><b>Climatiser avant de partir</b> : à distance, depuis l'application BYD ou la clé.</li>
+        <li>On peut aussi utiliser la voix : « Hi BYD… ».</li>
+      </ul>
+      <div class="note">Contre les odeurs : coupez l'A/C quelques minutes avant d'arriver et laissez la ventilation sécher le circuit. Le ventilateur peut d'ailleurs tourner seul après le verrouillage, c'est voulu. Changez le filtre régulièrement.</div>`,
+      k: "clim climatisation chauffage dégivrage odeur à distance" },
+    { t: "Appel d'urgence (e-Call) & airbag passager", h: `
+      <ul>
+        <li><b>Bouton SOS</b> : un appui lance l'appel d'urgence. Un nouvel appui dans les <b>5 secondes</b> l'annule si c'était une erreur.</li>
+        <li>En cas d'accident grave ou d'airbag déclenché, l'appel part <b>automatiquement</b> et ne peut pas être annulé.</li>
+        <li><b>Airbag passager</b> (selon version) : un interrupteur permet de le couper, obligatoire pour un siège bébé dos à la route à l'avant. Le voyant « PASSENGER AIRBAG OFF » confirme. Pensez à le réactiver pour un adulte.</li>
+      </ul>`,
+      k: "ecall sos urgence airbag passager siège bébé" },
+    { t: "Application BYD", h: `
+      <p>Elle permet, à distance : de voir l'état de la voiture (batterie, portes…), de verrouiller, de lancer la clim, de gérer la clé NFC.</p>
+      <ol>
+        <li>Téléchargez « BYD » sur votre store.</li>
+        <li>Inscrivez-vous par e-mail (code de vérification), puis choisissez un mot de passe.</li>
+        <li>Associez votre véhicule.</li>
+      </ol>
+      <p>Si plusieurs voitures sont sur le même compte, touchez le nom du véhicule, en haut à gauche, pour passer de l'une à l'autre.</p>`,
+      k: "application app byd smartphone distance" },
+    { t: "Toit ouvrant & éclairage d'ambiance", h: `
+      <ul>
+        <li><b>Toit ouvrant</b> (selon version) : un appui l'entrouvre, le suivant l'ouvre aux deux tiers, le dernier en entier. Le rideau pare-soleil a ses propres boutons.</li>
+        <li><b>Éclairage d'ambiance</b> : couleur, luminosité et zones dans <span class="path">Paramètres du véhicule → Lumières</span>.</li>
+      </ul>`,
+      k: "toit ouvrant pare-soleil ambiance lumière" }
+  ]
+},
+{
+  id: "entretien", title: "Entretien", sub: "Échéances, pneus, liquides", color: "#4ade80",
+  icon: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>',
+  topics: [
+    { t: "Calendrier d'entretien", h: `
+      <p>Les échéances se comptent à partir de la date d'achat. La première atteinte des deux (temps ou kilomètres) déclenche l'entretien.</p>
+      <table>
+        <tr><th>Opération</th><th>Fréquence</th></tr>
+        <tr><td>Vidange huile + filtre</td><td><b>12 mois / 15 000 km</b></td></tr>
+        <tr><td>Filtre à air moteur</td><td>12 mois / 15 000 km</td></tr>
+        <tr><td>Durites de refroidissement (contrôle)</td><td>12 mois / 15 000 km</td></tr>
+        <tr><td>Freins, direction, suspensions, soufflets (contrôle)</td><td>24 mois / 30 000 km</td></tr>
+        <tr><td>Liquide de frein (remplacement)</td><td>2 ans / 30 000 km</td></tr>
+        <tr><td>Filtre à carburant, filtre de clim</td><td>24 mois / 30 000 km</td></tr>
+        <tr><td>Dessous de la batterie haute tension (contrôle)</td><td>24 mois / 30 000 km</td></tr>
+        <tr><td>Bougies</td><td>45 000 km</td></tr>
+        <tr><td>Huile de boîte EHS + filtre</td><td>4 ans / 60 000 km</td></tr>
+        <tr><td>Liquides de refroidissement</td><td>6 ans / 90 000 km</td></tr>
+      </table>
+      <div class="note">En usage difficile, rapprochez les entretiens : routes poussiéreuses ou boueuses, petits trajets répétés par temps froid (moins de 15 min en HEV sous 5 °C), longues périodes au ralenti.</div>`,
+      k: "révision vidange calendrier entretien intervalle" },
+    { t: "Pneus", h: `
+      <ul>
+        <li>Dimension : <b>235/50 R19</b>.</li>
+        <li>Pression à froid : <b>2,5 bar (250 kPa)</b> à l'avant comme à l'arrière. L'étiquette est sur le montant de la porte conducteur.</li>
+        <li>Les pressions sont visibles au combiné : bouton menu du volant, puis la page « pression des pneus ».</li>
+        <li>Une usure inégale de plus de 2 mm entre les bords demande un contrôle de géométrie. Faites permuter les pneus si nécessaire.</li>
+      </ul>`,
+      k: "pneus pression gonflage 2.5 bar dimension 235 50 r19" },
+    { t: "Huile et liquides", h: `
+      <table>
+        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
+        <tr><td>Huile moteur</td><td>0W-20 API SP / ACEA C5, 3,0 L</td><td>0W-20 SP / C5, 3,7 L avec filtre</td></tr>
+        <tr><td>Huile de boîte EHS</td><td>EHSF-2LV, 3,0 L</td><td>EHSF-2LV, 3,7 L</td></tr>
+        <tr><td>Liquide de frein</td><td colspan="2">environ 970 mL</td></tr>
+      </table>
+      <p>Vous pouvez contrôler vous-même : liquide de refroidissement (vase d'expansion, moteur <b>froid</b>), liquide de frein et lave-glace.</p>
+      <div class="warn">Ne touchez jamais aux câbles <b>orange</b> : c'est la haute tension. N'ouvrez pas le vase d'expansion moteur chaud.</div>`,
+      k: "huile 0w20 liquide frein refroidissement lave-glace capacité" },
+    { t: "Lavage & carrosserie", h: `
+      <ul>
+        <li>Lavez régulièrement, et le dessous de caisse en hiver (sel). C'est la meilleure protection contre la rouille.</li>
+        <li>Retouchez vite les éclats de peinture causés par les gravillons.</li>
+        <li>Au lavage haute pression, ne visez pas de près les capteurs, les caméras ni la prise de charge.</li>
+      </ul>`,
+      k: "lavage carrosserie rouille peinture" }
+  ]
+},
+{
+  id: "panne", title: "En cas de panne", sub: "Clé, 12 V, crevaison, dépannage", color: "#ef4444",
+  icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  topics: [
+    { t: "Pile de la clé à plat", h: `
+      <ol>
+        <li>Ouvrez la porte conducteur avec la <b>clé mécanique</b> (cachée dans la télécommande, la serrure est sur la poignée).</li>
+        <li>Pied sur le frein, appuyez sur <b>START/STOP</b>. Le voyant clé s'allume et un bip retentit.</li>
+        <li>Dans les <b>30 secondes</b>, posez la clé contre le <b>repère de démarrage de secours</b> sur la console. La voiture démarre.</li>
+      </ol>
+      <p>Changez ensuite la pile <b>CR2032</b>.</p>`,
+      k: "pile clé plate démarrage secours" },
+    { t: "Batterie 12 V à plat", h: `
+      <ol>
+        <li>Essayez d'abord le microrupteur de la poignée conducteur : il peut suffire à réveiller la batterie.</li>
+        <li>Sinon, ouvrez avec la clé mécanique.</li>
+        <li>Faites un <b>démarrage avec câbles</b> sur les bornes dédiées de la <b>boîte à fusibles du compartiment avant</b>, et seulement là.</li>
+        <li>Une fois démarrée, laissez la voiture allumée <b>au moins 15 minutes</b>.</li>
+      </ol>
+      <p>Si rien ne marche, appelez l'assistance.</p>`,
+      k: "12v batterie plate câbles démarrage booster" },
+    { t: "Crevaison", h: `
+      <ol>
+        <li>Ralentissez progressivement sans quitter votre voie, puis garez-vous sur un sol plat et ferme. Feux de détresse, frein de parking, P.</li>
+        <li>Enfilez le <b>gilet</b> et placez le <b>triangle</b> à 100–200 m derrière la voiture.</li>
+        <li>Le <b>kit anti-crevaison</b> est sous le plancher du coffre. Il répare les trous de <b>moins de 6 mm</b> sur la bande de roulement. Branchez le compresseur sur la prise 12 V, voiture allumée, et suivez l'étiquette du kit.</li>
+        <li>Roulez ensuite doucement jusqu'à un garage.</li>
+      </ol>
+      <div class="note">Trou plus grand, flanc abîmé ou pneu déchiqueté : n'utilisez pas le kit, appelez l'assistance. Le produit est inflammable.</div>`,
+      k: "crevaison pneu kit réparation triangle gilet" },
+    { t: "Remorquage", h: `
+      <ul>
+        <li>Faites transporter la voiture <b>sur plateau</b>, les quatre roues décollées du sol. Si les roues tournent, les moteurs électriques produisent du courant, ce qui peut endommager la haute tension.</li>
+        <li>L'anneau de remorquage d'origine (dans la trousse à outils) se visse dans son logement, après avoir retiré le petit cache avec un tournevis plat. Il ne sert qu'à tracter la voiture sur le plateau.</li>
+      </ul>
+      <p><b>Assistance BYD 24 h/24</b> : <a href="tel:0080010203000">00800 10 20 30 00</a></p>`,
+      k: "remorquage dépanneuse plateau assistance anneau" },
+    { t: "Le moteur surchauffe", h: `
+      <ol>
+        <li>Garez-vous en sécurité et laissez le moteur tourner au ralenti, clim coupée.</li>
+        <li>Vérifiez s'il y a de la vapeur ou une fuite. En cas de fuite, coupez tout et appelez.</li>
+        <li>Sans fuite, attendez que la température baisse avant d'ouvrir le vase d'expansion. Complétez jusqu'au repère haut si besoin.</li>
+      </ol>
+      <div class="warn">N'ouvrez jamais le circuit moteur chaud. Gardez les mains loin du ventilateur.</div>`,
+      k: "surchauffe température moteur liquide refroidissement" },
+    { t: "Accident, eau, incendie", h: `
+      <ul>
+        <li><b>Après un accident</b> : sur P, frein de parking, voiture éteinte. Ne touchez pas les câbles orange ni un liquide qui fuit (rincez à grande eau en cas de contact). Faites contrôler la haute tension, même si tout semble aller.</li>
+        <li><b>Voiture immergée ou eau au-dessus du seuil des portes</b> : ne la redémarrez pas, faites-la contrôler.</li>
+        <li><b>Incendie</b> : faites sortir tout le monde, éloignez-vous et appelez le <b>18</b> ou le <b>112</b>. N'ouvrez pas le capot.</li>
+        <li><b>Calé en roulant</b> : feux de détresse, garez-vous, essayez de redémarrer. S'il reste peu d'essence, des arrêts et redémarrages répétés du moteur sont normaux.</li>
+      </ul>`,
+      k: "accident incendie feu eau immersion haute tension orange" }
+  ]
+},
+{
+  id: "fiche", title: "Fiche technique", sub: "Dimensions, poids, moteurs", color: "#94a3b8",
+  icon: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  topics: [
+    { t: "Dimensions", h: `
+      <table>
+        <tr><td>Longueur</td><td>4 775 mm</td></tr>
+        <tr><td>Largeur (sans rétroviseurs)</td><td>1 890 mm</td></tr>
+        <tr><td>Hauteur</td><td>1 670 mm</td></tr>
+        <tr><td>Empattement</td><td>2 765 mm</td></tr>
+        <tr><td>Angles d'attaque / de sortie</td><td>19° / 21°</td></tr>
+        <tr><td>Places</td><td>5</td></tr>
+      </table>`,
+      k: "dimensions longueur largeur hauteur" },
+    { t: "Poids et capacités", h: `
+      <table>
+        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
+        <tr><td>Poids à vide</td><td>1 940 kg</td><td>2 100 kg</td></tr>
+        <tr><td>Poids total autorisé</td><td>2 350 kg</td><td>2 510 kg</td></tr>
+        <tr><td>Remorque freinée</td><td>750 kg</td><td>1 300 kg</td></tr>
+        <tr><td>Vitesse maximale</td><td>≥ 170 km/h</td><td>≥ 180 km/h</td></tr>
+      </table>`,
+      k: "poids ptac vitesse max" },
+    { t: "Moteurs et batterie", h: `
+      <table>
+        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
+        <tr><td>Moteur essence</td><td>1,5 L atmosphérique, 72 kW</td><td>1,5 L turbo, 96 kW</td></tr>
+        <tr><td>Moteur(s) électrique(s), puissance de pointe</td><td>145 kW / 300 Nm</td><td>avant 150 kW + arrière 120 kW</td></tr>
+        <tr><td>Batterie</td><td colspan="2">Lithium fer phosphate (LFP), 54 Ah</td></tr>
+      </table>`,
+      k: "puissance kw moteur batterie lfp" }
+  ]
+}
+];
+
+</script>
+<script>
+(function(){
+  const G = window.GUIDE, V = document.getElementById('view'), Q = document.getElementById('q'),
+        B = document.getElementById('back'), T = document.getElementById('ttl');
+  const DEF_T = T.innerHTML;
+  const svg = p => '<svg viewBox="0 0 24 24">'+p+'</svg>';
+  const icon = s => '<div class="ic" style="background:'+s.color+'22;color:'+s.color+'">'+svg(s.icon)+'</div>';
+  const strip = h => h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const LVL = {r:'#ef4444',o:'#f59e0b',g:'#22c55e'};
+  // index de recherche
+  const IDX = [];
+  G.forEach(s=>s.topics.forEach((t,i)=>IDX.push({s,i,t,txt:strip(t.h),n:norm(t.t+' '+(t.k||'')+' '+strip(t.h)),nt:norm(t.t+' '+(t.k||''))})));
+
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=document.getElementById('inst');if(b)b.style.display='block';});
+
+  function home(){
+    T.innerHTML = DEF_T; B.hidden = true;
+    const quick = [['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus']];
+    V.innerHTML =
+      '<section class="hero"><h1>Votre SEAL U DM-i, en clair</h1><p>Les fonctions de la voiture expliquées simplement, sans les 300 pages du manuel.</p>'+
+      '<div class="quick">'+quick.map(q=>'<a class="chip" href="#'+q[0]+'-'+q[1]+'">'+q[2]+'</a>').join('')+'</div></section>'+
+      '<button class="install" id="inst">Installer l\'application sur ce téléphone</button>'+
+      '<div class="grid">'+G.map(s=>'<a class="tile" href="#'+s.id+'">'+icon(s)+'<div><b>'+s.title+'</b><br><span>'+s.sub+'</span></div></a>').join('')+'</div>'+
+      '<details class="about"><summary>Installer l\'appli sur l\'écran d\'accueil</summary><div class="body">'+
+      '<p><b>iPhone (Safari)</b> : bouton Partager, puis « Sur l\'écran d\'accueil ».</p><p><b>Android (Chrome)</b> : menu ⋮, puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».</p><p>Une fois installée, l\'appli fonctionne aussi sans connexion, même au fond d\'un parking souterrain.</p></div></details>';
+    const b=document.getElementById('inst');
+    if(deferred) b.style.display='block';
+    b.onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; b.style.display='none'; };
+  }
+
+  function section(id, open){
+    const s = G.find(x=>x.id===id); if(!s) return home();
+    B.hidden = false;
+    T.innerHTML = esc(s.title)+'<small>'+esc(s.sub)+'</small>';
+    V.innerHTML = '<div class="sechead">'+icon(s)+'<div><h2>'+s.title+'</h2><p>'+s.topics.length+' fiches</p></div></div>'+
+      s.topics.map((t,i)=>'<details id="t'+i+'"'+(i===open?' open':'')+'><summary>'+(t.lvl?'<span class="dot" style="background:'+LVL[t.lvl]+'"></span>':'')+t.t+'</summary><div class="body">'+t.h+'</div></details>').join('');
+    if(open!=null){ const el=document.getElementById('t'+open); if(el) setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),40); }
+    else window.scrollTo(0,0);
+  }
+
+  function search(q){
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    B.hidden = false; T.innerHTML = 'Recherche<small>«&nbsp;'+esc(q)+'&nbsp;»</small>';
+    const hits = IDX.map(e=>{
+      if(!words.every(w=>e.n.includes(w))) return null;
+      const score = words.reduce((a,w)=>a+(e.nt.includes(w)?3:1),0);
+      return {e,score};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score);
+    if(!hits.length){ V.innerHTML='<div class="empty">Aucun résultat. Essayez un autre mot (ex. « charge », « pneu », « clé »).</div>'; return; }
+    V.innerHTML = hits.map(({e})=>{
+      const nt = norm(e.txt); const w = words[0]; const p = nt.indexOf(w);
+      let snip = p<0 ? e.txt.slice(0,110) : e.txt.slice(Math.max(0,p-40), p+90);
+      if(p>40) snip='…'+snip;
+      const re = new RegExp('('+words.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+      const nsnip = norm(snip); let out='', last=0, m; re.lastIndex=0;
+      while((m=re.exec(nsnip))){ out+=esc(snip.slice(last,m.index))+'<mark>'+esc(snip.slice(m.index,m.index+m[0].length))+'</mark>'; last=m.index+m[0].length; if(!m[0].length) break; }
+      out+=esc(snip.slice(last));
+      return '<a class="res" href="#'+e.s.id+'-'+e.i+'"><small>'+e.s.title+'</small><b>'+e.t.t+'</b><br><span style="color:var(--mut);font-size:13.5px">'+out+'…</span></a>';
+    }).join('');
+  }
+
+  function route(){
+    const h = location.hash.replace(/^#\/?/,'').split(/[-\/]/);
+    if(h[0]){ Q.value=''; section(h[0], h[1]!==undefined && h[1]!=='' ? +h[1] : null); }
+    else if(Q.value.trim()) search(Q.value.trim());
+    else home();
+  }
+  let tm; Q.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ const v=Q.value.trim(); if(v){ if(location.hash) history.replaceState(null,'',location.pathname+location.search); search(v);} else route(); },120); });
+  B.onclick = ()=>{ if(Q.value){ Q.value=''; } if(location.hash) location.hash=''; else route(); };
+  window.addEventListener('hashchange', route);
+  route();
+
+  if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
