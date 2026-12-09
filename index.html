@@ -17,12 +17,12 @@
 <style>
 :root{
   --bg:#0b1220; --bg2:#111a2e; --card:#141f36; --line:#22304d; --tx:#e6ecf7; --mut:#93a3bf;
-  --acc:#2dd4bf; --r:16px; --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
+  --acc:#d39a6a; --r:16px; --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
 }
 @media (prefers-color-scheme: light){
-  :root:not([data-theme=dark]){ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#0d9488; }
+  :root:not([data-theme=dark]){ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#9a5b2c; }
 }
-[data-theme=light]{ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#0d9488; }
+[data-theme=light]{ --bg:#f3f6fb; --bg2:#ffffff; --card:#ffffff; --line:#dde4ef; --tx:#0f172a; --mut:#5b6b85; --acc:#9a5b2c; }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(24px + var(--safe-b))}
@@ -70,6 +70,9 @@ summary .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-
 table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14px}
 th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.how{background:color-mix(in srgb,var(--acc) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:12px;padding:10px 12px 4px;margin:0 0 12px}
+.how>b{display:block;color:var(--acc);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.how ol{margin:0 0 6px;padding-left:20px}.how li{margin:0 0 6px;font-size:14.8px}
 .note,.warn,.lvl{border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:14.2px}
 .note{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc)}
 .warn{background:color-mix(in srgb,#ef4444 13%,transparent);border-left:3px solid #ef4444}
@@ -89,7 +92,7 @@ footer{max-width:760px;margin:10px auto 0;padding:0 16px;color:var(--mut);font-s
 <header>
   <div class="bar">
     <button class="back" id="back" hidden aria-label="Retour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <div class="ttl" id="ttl">BYD SEAL U DM-i<small>Guide pratique du propriétaire</small></div>
+    <div class="ttl" id="ttl">BYD SEAL U DM-i<small>Finition Boost · guide du propriétaire</small></div>
   </div>
   <div class="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -98,11 +101,11 @@ footer{max-width:760px;margin:10px auto 0;padding:0 16px;color:var(--mut);font-s
 </header>
 <main id="view"></main>
 <footer>
-  Guide non officiel, rédigé à partir du manuel d'utilisation français du SEAL U DM-i (édition 2024). Les fonctions marquées « selon version » n'équipent pas toutes les finitions. En cas de doute, le manuel BYD et votre concessionnaire font foi.
+  Guide non officiel, rédigé à partir du manuel d'utilisation français du SEAL U DM-i (édition 2024). Contenu adapté à la finition Boost (traction). En cas de doute, le manuel BYD et votre concessionnaire font foi.
 </footer>
 <script>
 /* Contenu du guide : résumé rédigé à partir du manuel d'utilisation FR du BYD SEAL U DM-i (édition 2024).
-   Les éléments marqués « selon version » n'équipent pas toutes les finitions. */
+   Version adaptée à la finition Boost (traction, 2 roues motrices). */
 window.GUIDE = [
 {
   id: "cles", title: "Clés & accès", sub: "Clé, téléphone NFC, portes, hayon", color: "#38bdf8",
@@ -111,7 +114,7 @@ window.GUIDE = [
     { t: "Les trois clés de la voiture", h: `
       <p>La voiture fonctionne avec trois types de clé :</p>
       <ul>
-        <li><b>La clé intelligente</b> (télécommande). Elle verrouille, ouvre le hayon, permet l'accès et le démarrage sans la sortir de la poche, et sert aussi à localiser la voiture.</li>
+        <li><b>Les clés intelligentes</b> (télécommandes, <b>2 fournies</b> avec la Boost). Elle verrouille, ouvre le hayon, permet l'accès et le démarrage sans la sortir de la poche, et sert aussi à localiser la voiture.</li>
         <li><b>La clé numérique NFC</b> : votre téléphone ou votre montre connectée devient une clé.</li>
         <li><b>La clé mécanique</b>, cachée dans la clé intelligente. Elle sert de secours quand la pile ou la batterie 12 V est à plat.</li>
       </ul>
@@ -119,6 +122,7 @@ window.GUIDE = [
       <div class="note">La pile de la clé est une <b>CR2032</b> (3 V). Une pile bouton avalée est très dangereuse : gardez-la hors de portée des enfants.</div>`,
       k: "télécommande pile cr2032 clé mécanique" },
     { t: "Ouvrir et fermer sans sortir la clé", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Gardez la clé sur vous (poche, sac).</li><li>Approchez-vous à moins d'1 m de la porte avant.</li><li>Appuyez sur le petit bouton noir de la poignée : une fois pour fermer, une fois pour ouvrir.</li><li>Pour régler l'option vitres : <span class="path">Paramètres du véhicule → Verrouillages</span>.</li></ol></div>
       <p>Il suffit d'avoir la clé sur vous, à environ <b>1 mètre</b> d'une poignée ou du bouton du hayon.</p>
       <ul>
         <li><b>Pour fermer</b> : portes fermées, appuyez sur le petit bouton (microrupteur) de la poignée avant. Les clignotants flashent une fois, et les rétroviseurs se rabattent si l'option AUTO est active.</li>
@@ -129,6 +133,8 @@ window.GUIDE = [
       <div class="note">Si une porte, le capot ou le hayon est mal fermé, la voiture se verrouille quand même, mais le klaxon ne sonne qu'une fois et les clignotants ne flashent pas. C'est le signe qu'il faut vérifier.</div>`,
       k: "verrouiller déverrouiller microrupteur poignée vitres rétroviseurs" },
     { t: "Utiliser le téléphone comme clé (NFC)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Montez avec la clé physique, démarrez, restez sur <b>P</b>.</li><li>Ouvrez <span class="path">Paramètres du véhicule → Fenêtres et verrouillages → Clé numérique</span>, ou l'app BYD → « NFC/Digital key ».</li><li>Suivez l'assistant, puis ajoutez la clé au portefeuille (Wallet) du téléphone.</li><li>Pour supprimer une clé : même menu, touchez la clé puis supprimez-la.</li></ol></div>
+      <div class="note">La brochure de la Boost ne cite que les 2 clés intelligentes. Si le menu <span class="path">Fenêtres et verrouillages → Clé numérique</span> existe sur votre écran, la clé téléphone est disponible.</div>
       <p><b>Activation</b>, au choix : depuis l'<b>application BYD</b> (rubrique « NFC/Digital key »), par un lien reçu par e-mail, ou depuis les paramètres du véhicule. Il faut d'abord être dans la voiture avec la clé physique, la voiture allumée, sur <b>P</b>. Le service BYD Cloud doit être activé.</p>
       <p><b>Utilisation :</b></p>
       <ol>
@@ -141,6 +147,7 @@ window.GUIDE = [
       <div class="note">Certains téléphones ne gèrent pas le NFC une fois éteints. Évitez de compter sur cette clé si la batterie du téléphone est presque vide.</div>`,
       k: "nfc téléphone iphone apple watch wallet clé numérique digital" },
     { t: "Hayon (coffre) électrique", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Clé : <b>deux appuis</b> rapides sur le bouton hayon.</li><li>Extérieur : bouton extérieur du hayon, avec la clé sur vous.</li><li>Hauteur : arrêtez le hayon où vous voulez, puis maintenez le bouton intérieur du hayon <b>3 s</b> jusqu'au bip.</li></ol></div>
       <ul>
         <li><b>Depuis la clé</b> : <b>deux appuis</b> sur le bouton hayon pour ouvrir ou fermer, un appui pour arrêter le mouvement.</li>
         <li><b>De l'extérieur</b> : le bouton sur le hayon, avec la clé sur vous ou la voiture déverrouillée.</li>
@@ -174,7 +181,7 @@ window.GUIDE = [
   icon: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
   topics: [
     { t: "EV ou HEV : quelle différence ?", h: `
-      <p>Le SEAL U DM-i combine une batterie, un ou deux moteurs électriques et un moteur essence de 1,5 L. Deux grands modes :</p>
+      <p>Le SEAL U DM-i combine une batterie, un moteur électrique et un moteur essence de 1,5 L. Deux grands modes :</p>
       <ul>
         <li><b>EV (100 % électrique)</b> : seule la batterie fait avancer la voiture. C'est silencieux, sans émission, et le coût au km est le plus bas.</li>
         <li><b>HEV (hybride)</b> : la voiture choisit seule la meilleure combinaison. Elle roule en électrique tant que la batterie est bien chargée et que vous demandez peu de puissance. L'essence démarre pour recharger la batterie (fonctionnement « série ») ou pour entraîner directement les roues à vitesse moyenne ou élevée (fonctionnement « parallèle »).</li>
@@ -183,6 +190,7 @@ window.GUIDE = [
       <div class="note">Même en mode EV, la voiture peut basculer seule en HEV : forte accélération, vitesse élevée, côte, froid ou chaleur intense, batterie basse, ou entretien du moteur nécessaire. Par grand froid ou forte chaleur, BYD conseille plutôt le mode HEV.</div>`,
       k: "électrique hybride ev hev série parallèle" },
     { t: "Changer de mode : les deux leviers", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>EV</b> : poussez le levier EV/HEV vers l'avant et relâchez.</li><li><b>HEV</b> : tirez-le vers l'arrière et relâchez.</li><li><b>Mode de conduite</b> : poussez le levier MODE vers l'avant pour faire défiler SPORT → NORMAL → ÉCO → Neige, ou tirez-le pour aller dans l'autre sens.</li><li>Vérifiez le voyant du mode au tableau de bord.</li></ol></div>
       <p>À côté du sélecteur de vitesses se trouvent deux commandes :</p>
       <ul>
         <li><b>Levier EV/HEV</b> : <b>poussez vers l'avant</b> pour EV, <b>tirez vers l'arrière</b> pour HEV. Le voyant EV ou HEV s'allume au tableau de bord.</li>
@@ -198,24 +206,15 @@ window.GUIDE = [
       <p>Les deux réglages se combinent : EV-ÉCO, HEV-SPORT, etc.</p>`,
       k: "levier mode eco normal sport neige" },
     { t: "Mode MAX EV (rester en électrique)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Batterie suffisamment chargée.</li><li>Poussez le levier EV/HEV vers l'avant et <b>maintenez 3 secondes</b>.</li><li>Le voyant EV passe au <b>bleu</b>. Pour sortir, tirez le levier vers HEV.</li></ol></div>
       <p>Pour forcer la voiture à rester en électrique le plus longtemps possible, <b>poussez le levier EV/HEV vers l'avant et maintenez-le 3 secondes</b>. Le voyant EV devient <b>bleu</b>.</p>
       <ul>
         <li>La puissance disponible est un peu bridée dans ce mode.</li>
         <li>Quand la batterie arrive au niveau bas, la voiture repasse seule en <b>HEV-ÉCO</b>.</li>
       </ul>`,
       k: "max ev bleu électrique forcé" },
-    { t: "Modes tout-terrain (version 4 roues motrices)", h: `
-      <p>Sur la version <b>4WD</b>, le levier MODE propose en plus :</p>
-      <table>
-        <tr><th>Mode</th><th>Terrain</th></tr>
-        <tr><td><b>Neige / gravier / herbe</b></td><td>Sol ferme recouvert d'une couche glissante : neige, glace, herbe, gravillons</td></tr>
-        <tr><td><b>Sable</b></td><td>Sol mou et sec (plage, dunes) ou gravier épais</td></tr>
-        <tr><td><b>Boue / ornière</b></td><td>Chemins boueux, défoncés, sable mouillé profond</td></tr>
-      </table>
-      <p>En traction, la voiture choisit seule entre 2 et 4 roues motrices, en électrique comme en hybride.</p>
-      <div class="note">Si la voiture « patine sur place » dans le sable mou ou la neige, couper l'ESC peut aider à se dégager. Rallumez-le dès que c'est passé.</div>`,
-      k: "4wd 4x4 sable boue ornière gravier herbe" },
     { t: "Régler le niveau de batterie conservé (SOC)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Faites glisser la barre d'état en haut de l'écran, ou ouvrez <span class="path">Nouvelle énergie → Gestionnaire d'énergie</span>.</li><li>Déplacez le curseur du SOC sur la valeur voulue.</li><li>Pour afficher l'autonomie en <b>km ou en %</b> au tableau de bord : <span class="path">Nouvelle énergie</span> → choix Kilométrage / SOC.</li></ol></div>
       <p>En mode hybride, vous pouvez choisir le <b>niveau de batterie à conserver</b>. La voiture se débrouille pour rester autour de cette valeur, en rechargeant avec le moteur essence si besoin.</p>
       <p>Chemin : faites glisser la barre d'état en haut de l'écran, ou allez dans <span class="path">Nouvelle énergie → Gestionnaire d'énergie</span>.</p>
       <ul>
@@ -226,6 +225,7 @@ window.GUIDE = [
       <div class="note">À l'arrêt sur P (en HEV), si la batterie descend trop bas, le moteur peut démarrer tout seul pour la recharger. C'est normal, et le régime est alors différent du ralenti habituel.</div>`,
       k: "soc batterie gestionnaire énergie niveau charge maintien" },
     { t: "Frein moteur électrique (récupération)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ouvrez <span class="path">Nouvelle énergie → Gestionnaire d'énergie</span>.</li><li>Choisissez l'intensité de récupération : <b>Standard</b> ou <b>Élevé</b>, de préférence à l'arrêt.</li></ol></div>
       <p>Quand vous lâchez l'accélérateur, le moteur électrique freine la voiture et recharge la batterie. L'intensité se choisit dans l'écran : <b>Standard</b> ou <b>Élevé</b>. Le choix est mémorisé.</p>
       <div class="note">Ne changez pas ce réglage à grande vitesse : la variation de décélération peut surprendre.</div>
       <p>Au démarrage, si la batterie est bien chargée, la voiture se met d'elle-même en EV. Si elle l'est moyennement, elle reprend le dernier mode utilisé.</p>`,
@@ -257,13 +257,14 @@ window.GUIDE = [
       k: "prise domestique 230v chargeur portable câble" },
     { t: "Recharger sur une borne publique", h: `
       <ul>
-        <li><b>Borne AC</b> (courant alternatif) : même principe que la prise.</li>
-        <li><b>Borne rapide DC</b> : selon la version. Voiture éteinte, ouvrez la trappe et le cache, branchez le connecteur de la borne puis lancez la charge depuis la borne. Elle s'arrête d'elle-même à la fin.</li>
+        <li><b>Borne AC</b> (Type 2) : même principe que la prise, jusqu'à <b>11 kW</b> sur une borne triphasée. Comptez environ 2 h de 15 à 100 %.</li>
+        <li><b>Borne rapide DC</b> (CCS, jusqu'à <b>18 kW</b>, environ 35 min de 30 à 80 %) : voiture éteinte, ouvrez la trappe et le cache, branchez le connecteur de la borne puis lancez la charge depuis la borne. Elle s'arrête d'elle-même à la fin.</li>
       </ul>
       <p>La voiture peut être chargée dans n'importe quelle position d'alimentation, mais elle ne démarre pas tant qu'un câble est branché. Il est plus prudent de l'éteindre avant.</p>
       <div class="note">En fin de charge, la voiture équilibre les cellules de la batterie, ce qui allonge un peu la durée. La puissance peut aussi varier quand la batterie se réchauffe ou se refroidit. Le ventilateur et la clim peuvent tourner, c'est normal.</div>`,
       k: "borne publique dc rapide ac" },
     { t: "Programmer la recharge (heures creuses)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ouvrez <span class="path">Nouvelle énergie → Charge intelligente</span>.</li><li>Passez « Réservation de charge » sur <b>ON</b>.</li><li>Réglez l'heure de début et les jours, puis <b>OK</b>.</li><li>Branchez le câble : la charge attendra l'heure prévue.</li></ol></div>
       <p>Par défaut, la charge démarre dès qu'on branche. Pour la programmer :</p>
       <ol>
         <li>Ouvrez la page <b>Charge intelligente</b> depuis l'écran, ou dites « Hi BYD, turn on the Smart Charging ».</li>
@@ -274,6 +275,7 @@ window.GUIDE = [
       <div class="note">La programmation côté voiture est prévue pour les bornes AC BYD. Sur une autre borne, vérifiez qu'elle accepte la programmation venant du véhicule. Si la batterie est très basse, la voiture recharge d'abord un minimum avant d'attendre l'heure programmée.</div>`,
       k: "programmation heures creuses charge intelligente réservation" },
     { t: "Verrou antivol du câble", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ouvrez <span class="path">Nouvelle énergie → Port de charge → Paramètres de verrouillage antivol</span>.</li><li>Choisissez <b>Activé</b>, <b>Intelligent</b> ou <b>Désactivé</b>.</li><li>Pour retirer le câble : déverrouillez la voiture (clé ou bouton de poignée), puis tirez le pistolet dans les 30 s.</li></ol></div>
       <p>Le pistolet peut être verrouillé dans la prise pour éviter le vol du câble. Le réglage est désactivé par défaut. Chemin : <span class="path">Nouvelle énergie → Port de charge → Paramètres de verrouillage antivol</span>.</p>
       <table>
         <tr><th>Mode</th><th>Comportement</th></tr>
@@ -285,7 +287,9 @@ window.GUIDE = [
       <p><b>Câble bloqué ?</b> Réessayez plusieurs fois. En dernier recours, il existe une tirette de secours dans le coffre, sur la garniture droite : décrochez le clip et tirez le câble vers le haut.</p>`,
       k: "antivol câble bloqué déverrouillage urgence pistolet" },
     { t: "Alimenter un appareil (V2L)", h: `
-      <p>Selon la version, la voiture peut servir de <b>prise électrique</b> pour un appareil extérieur (camping, outils…) grâce à l'adaptateur V2L branché sur la prise de charge.</p>
+      <div class="how"><b>Comment faire</b><ol><li>Arrêtez la charge et désactivez le verrou antivol du câble.</li><li>Branchez l'adaptateur V2L dans la prise de charge, puis appuyez sur son bouton.</li><li>Durée et seuil de batterie : <span class="path">Nouvelle énergie → Paramètres de décharge</span>.</li></ol></div>
+      <p>La voiture peut servir de <b>prise électrique</b> pour un appareil extérieur (camping, outils…) grâce à l'adaptateur V2L branché sur la prise de charge.</p>
+      <div class="note">Il faut le <b>câble/adaptateur V2L dédié</b>. Selon les offres, il est fourni ou vendu en accessoire : demandez à votre concessionnaire.</div>
       <ol>
         <li>Vérifiez que la charge est arrêtée et que le verrou antivol du câble est désactivé.</li>
         <li>Branchez l'adaptateur V2L dans la prise de charge.</li>
@@ -347,9 +351,10 @@ window.GUIDE = [
       <div class="note">En cas d'urgence absolue (pédale de frein inefficace), maintenir le bouton EPB tiré en roulant freine la voiture.</div>`,
       k: "frein à main parking epb" },
     { t: "Auto Hold (AVH) : maintien à l'arrêt", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ceinture bouclée, porte fermée, voiture démarrée.</li><li>Appuyez sur le <b>bouton AVH</b> : voyant <b>blanc</b> = prêt.</li><li>À l'arrêt, appuyez bien sur le frein : voyant <b>vert</b> = vous pouvez lâcher.</li><li>À refaire à chaque démarrage (désactivé par défaut).</li></ol></div>
       <p>Pratique dans les bouchons et aux feux : la voiture reste immobile sans garder le pied sur le frein.</p>
       <ol>
-        <li>Activez la fonction AVH (elle est désactivée par défaut à chaque démarrage). Conditions : ceinture conducteur bouclée, porte fermée, voiture démarrée. Le voyant <b>blanc</b> indique qu'il est en veille.</li>
+        <li>Appuyez sur le <b>bouton AVH</b> (désactivé par défaut à chaque démarrage). Conditions : ceinture conducteur bouclée, porte fermée, voiture démarrée. Le voyant <b>blanc</b> indique qu'il est en veille.</li>
         <li>Arrêtez-vous en <b>appuyant franchement</b> sur le frein : le voyant passe au <b>vert</b> et vous pouvez lâcher la pédale.</li>
         <li>Accélérez pour repartir.</li>
       </ol>
@@ -365,10 +370,9 @@ window.GUIDE = [
       k: "essence sp95 e10 plein réservoir trappe" },
     { t: "Tracter une remorque", h: `
       <table>
-        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
-        <tr><td>Remorque freinée</td><td><b>750 kg</b></td><td><b>1 300 kg</b></td></tr>
-        <tr><td>Remorque non freinée</td><td>750 kg</td><td>750 kg</td></tr>
-        <tr><td>Charge sur la boule</td><td>150 kg</td><td>150 kg</td></tr>
+        <tr><td>Remorque freinée</td><td><b>750 kg</b></td></tr>
+        <tr><td>Remorque non freinée</td><td><b>750 kg</b></td></tr>
+        <tr><td>Charge sur la boule</td><td>150 kg</td></tr>
       </table>
       <ul>
         <li>Avec une remorque, la vitesse est limitée à <b>100 km/h</b> et les pneus arrière doivent être gonflés d'au moins <b>+0,2 bar</b>.</li>
@@ -410,7 +414,21 @@ window.GUIDE = [
       <p>La plupart se règlent dans <span class="path">ADAS</span> (onglets <i>Aide à la conduite</i> et <i>Sécurité active</i>).</p>
       <div class="warn">Ces systèmes aident, ils ne conduisent pas à votre place. Pluie, neige, soleil rasant, capteurs sales ou lignes effacées peuvent les rendre inefficaces.</div>`,
       k: "vitesse tableau récapitulatif adas" },
+    { t: "Aides qui agissent toutes seules", h: `
+      <p>Ces systèmes de votre Boost n'ont rien à régler, mais il est utile de savoir qu'ils existent :</p>
+      <ul>
+        <li><b>Aide au démarrage en côte (HHC)</b> : retient la voiture quelques instants quand vous passez du frein à l'accélérateur en montée.</li>
+        <li><b>Arrêt confort (CST)</b> : adoucit la fin du freinage pour éviter le « coup de tête » à l'arrêt.</li>
+        <li><b>Aide au freinage d'urgence (HBA)</b> : complète la pression quand vous freinez fort et vite.</li>
+        <li><b>Priorité au freinage (BOS)</b> : si les deux pédales sont enfoncées, c'est le frein qui l'emporte.</li>
+        <li><b>Antipatinage (TCS) et contrôle de stabilité (ESC/VDC)</b> : limitent le patinage et les glissades. Le voyant ESC qui clignote signale qu'ils travaillent.</li>
+        <li><b>Anti-renversement (RMI)</b> : freine certaines roues lors d'un évitement brutal.</li>
+        <li><b>Freinage d'urgence au bouton EPB (CDP)</b> : maintenir le bouton du frein de parking tiré en roulant arrête la voiture.</li>
+        <li><b>Aide au changement de voie (LCA)</b> : prolonge l'alerte d'angle mort aux véhicules qui arrivent vite derrière.</li>
+      </ul>`,
+      k: "hhc côte cst hba bos tcs esc vdc rmi cdp lca automatique" },
     { t: "Régulateur de vitesse adaptatif (ACC)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Roulez en D, ceinture bouclée.</li><li>Appuyez sur le <b>bouton régulateur</b> (volant, à gauche) : il passe en veille.</li><li>Appuyez sur <b>−/SET</b> pour caler la vitesse actuelle.</li><li>Réglez la vitesse avec +/− et la distance avec les boutons Distance.</li><li>Pour couper : freinez (pause) ou réappuyez sur le bouton régulateur. Pour reprendre : <b>+/RES</b>.</li></ol></div>
       <p>Il garde une vitesse choisie et ralentit tout seul derrière le véhicule qui précède, jusqu'à l'arrêt si nécessaire.</p>
       <p><b>Boutons à gauche du volant :</b></p>
       <ul>
@@ -423,6 +441,7 @@ window.GUIDE = [
       <p>Vous pouvez accélérer par-dessus à tout moment. Un appui sur le frein désactive le régulateur.</p>`,
       k: "acc régulateur adaptatif distance set res" },
     { t: "Régulateur intelligent (ICC) : centrage dans la voie", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Activez d'abord l'ACC (voir fiche ci-dessus).</li><li>Appuyez sur le <b>bouton ICC</b> du volant : le voyant ICC s'allume au combiné.</li><li>Autre méthode : <span class="path">ADAS → Conduite intelligente</span>. Activé de cette façon, il ne se désactive qu'en position P.</li></ol></div>
       <p>C'est l'ACC avec en plus un <b>maintien au centre de la voie</b> (volant assisté), de 0 à 120 km/h.</p>
       <ul>
         <li>Activez d'abord l'ACC, puis appuyez sur le bouton ICC du volant.</li>
@@ -431,18 +450,21 @@ window.GUIDE = [
       </ul>`,
       k: "icc centrage voie autopilote semi-autonome" },
     { t: "Freinage d'urgence & alerte de collision", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ouvrez <span class="path">ADAS → Sécurité active</span>.</li><li>Activez ou désactivez PCW/AEB et FCTA/FCTB.</li><li>Ils se réactivent automatiquement à chaque démarrage.</li></ol></div>
       <p>Le <b>PCW</b> vous prévient d'un risque de collision à l'avant : son, message, puis petits coups de frein. Si vous ne réagissez pas, l'<b>AEB</b> freine automatiquement pour éviter le choc ou en réduire la gravité.</p>
       <p>Réglage : <span class="path">ADAS → Sécurité active</span>. Activé par défaut à chaque démarrage.</p>
       <p>Il existe aussi une alerte et un freinage pour le trafic qui croise <b>devant</b> (FCTA/FCTB) et <b>derrière</b> en marche arrière (RCTA/RCTB).</p>
       <div class="note">Après un choc, un pare-brise remplacé ou un réglage de géométrie, faites recalibrer le radar et la caméra avant chez BYD.</div>`,
       k: "aeb pcw freinage urgence collision fcta rcta" },
     { t: "Maintien de voie (LDA / ELKA)", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>LDA</b> : <span class="path">ADAS → Aide à la conduite → Système d'aide au maintien de voie</span>.</li><li><b>ELKA</b> : <span class="path">ADAS → Aide à la conduite → Système de maintien sur la voie (LSS)</span>.</li></ol></div>
       <ul>
         <li><b>LDA</b>, de 60 à 150 km/h : vous alerte, ou corrige légèrement le volant, si vous sortez de votre voie sans clignotant.</li>
         <li><b>ELKA</b>, de 50 à 150 km/h : correction plus énergique si vous allez mordre le bas-côté ou dériver vers un véhicule en face.</li>
       </ul>`,
       k: "lda elka ligne voie sortie franchissement" },
     { t: "Angles morts & ouverture de porte", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Ouvrez <span class="path">ADAS → Sécurité active → Avertissement d'angles morts</span>.</li><li>Activez BSD, DOW, RCTA, RCTB et RCW selon vos préférences.</li></ol></div>
       <ul>
         <li><b>BSD</b> : un voyant s'allume dans le rétroviseur quand un véhicule est dans votre angle mort (de 15 à 150 km/h).</li>
         <li><b>DOW</b> : à l'arrêt, prévient si un vélo ou une voiture arrive au moment d'ouvrir une porte.</li>
@@ -451,6 +473,7 @@ window.GUIDE = [
       <p>Les radars sont dans le pare-chocs arrière : gardez-le propre (boue, neige).</p>`,
       k: "angle mort bsd dow rcw rétroviseur" },
     { t: "Panneaux et limiteur intelligent (TSR / ISLC)", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>TSR</b> : <span class="path">ADAS → Aide à la conduite → TSR</span>.</li><li><b>ISLC</b> : <span class="path">ADAS → Aide à la conduite → TSR → ISLC</span> (grisé si la TSR est coupée).</li><li>En route, avec l'ACC actif, abaissez le levier du régulateur quand la voiture propose la nouvelle limite.</li></ol></div>
       <ul>
         <li><b>TSR</b> : la caméra lit les panneaux de limitation et affiche la limite au combiné.</li>
         <li><b>ISLC</b>, de 30 à 150 km/h, avec l'ACC actif : quand une nouvelle limite est détectée, la voiture propose d'y caler le régulateur. Vous confirmez avec le levier du régulateur. Chemin : <span class="path">Aide à la conduite → TSR → ISLC</span>.</li>
@@ -458,13 +481,15 @@ window.GUIDE = [
       <div class="note">Le système ne lit que les panneaux de vitesse et peut se tromper. C'est toujours vous qui êtes responsable de votre vitesse.</div>`,
       k: "panneau limitation vitesse tsr islc" },
     { t: "Caméra 360° & radars de stationnement", h: `
+      <div class="how"><b>Comment faire</b><ol><li>La vue s'affiche seule en marche arrière, ou avec le <b>bouton du volant</b>.</li><li>Dans la vue : icône radar = alertes d'obstacles, icône 3D = vue 3D (glissez pour tourner), toucher la voiture = vue « transparente » du dessous.</li><li>Radars on/off : <span class="path">ADAS → Aide au stationnement → Radar de stationnement</span>.</li></ol></div>
       <ul>
-        <li>La <b>vue panoramique</b> (selon version) s'affiche en marche arrière ou via le bouton du volant. Touchez deux fois une vue avant ou arrière pour un angle de 180°. L'icône radar ajoute les alertes d'obstacles.</li>
+        <li>La <b>vue panoramique</b> s'affiche en marche arrière ou via le bouton du volant. Touchez deux fois une vue avant ou arrière pour un angle de 180°. L'icône radar ajoute les alertes d'obstacles.</li>
         <li>Les <b>radars</b> signalent les obstacles par un bip et à l'écran (portée d'environ 1,2 m au centre et 0,6 m dans les angles). Ils se coupent au-delà de 10 km/h.</li>
       </ul>
       <div class="note">Les radars repèrent mal les objets fins (grillage, câble), bas ou absorbants (neige, mousse). Regardez toujours autour.</div>`,
       k: "caméra 360 panoramique radar recul stationnement" },
     { t: "Fatigue, enfants oubliés, son piéton", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>Alerte de fatigue</b> : <span class="path">ADAS → Aide à la conduite → Système d'alerte du conducteur (DAW)</span>.</li><li><b>Enfants à bord</b> : <span class="path">ADAS → Aide à la conduite → Détection de présence d'enfants</span> (ON / OFF / Delay).</li><li><b>Son piéton</b> : <span class="path">Paramètres du véhicule → Paramètre de rappel intelligent</span>. Le simulateur de son moteur est dans les raccourcis (barre du haut).</li></ol></div>
       <ul>
         <li><b>Alerte de fatigue (DAW)</b> : analyse votre conduite (volant, freinage, changements de voie) et vous suggère une pause.</li>
         <li><b>Détection d'enfant à bord (CPD)</b> : si une présence est détectée dans la voiture verrouillée, clignotants et klaxon se déclenchent dans les 10 s. Sans réaction, la clim démarre 3 minutes plus tard, pour environ 30 minutes. Choix possibles : ON, OFF ou Delay (report de 5 min) pour le trajet en cours.</li>
@@ -512,9 +537,9 @@ window.GUIDE = [
     { t: "Simple information", lvl: "g", h: `
       <ul>
         <li><b>OK</b> : la voiture est prête à rouler.</li>
-        <li><b>EV / HEV</b>, <b>ÉCO / NORMAL / SPORT / Neige…</b> : le mode en cours. EV en bleu = MAX EV.</li>
+        <li><b>EV / HEV</b>, <b>ÉCO / NORMAL / SPORT / Neige</b> : le mode en cours. EV en bleu = MAX EV.</li>
         <li><b>ESC qui clignote</b> en roulant : le système corrige une glissade, il fonctionne. Levez le pied.</li>
-        <li><b>ESC OFF</b> : vous avez coupé l'ESC (bouton « ESC OFF »). Il se rallume avec le même bouton.</li>
+        <li><b>ESC OFF</b> : l'ESC a été coupé (dans <span class="path">ADAS</span>). Rallumez-le au même endroit.</li>
         <li><b>GPF vert</b> : le filtre à particules a besoin de se nettoyer. Roulez à vitesse moyenne ou élevée sur quelques kilomètres, le voyant s'éteindra.</li>
         <li><b>Auto Hold</b> blanc (veille) ou vert (actif), <b>ACC / ICC</b>, <b>câble de charge connecté</b>, <b>décharge (V2L)</b>, <b>feux</b> et clignotants.</li>
       </ul>`,
@@ -526,6 +551,7 @@ window.GUIDE = [
   icon: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   topics: [
     { t: "Feux", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Pour les feux automatiques, tournez la molette du commodo gauche sur <b>AUTO</b>.</li><li>Les feux de route automatiques (HMA) s'activent dans <span class="path">ADAS → Aide à la conduite</span>, avec la molette sur AUTO.</li><li>Durée du Follow me home : <span class="path">Paramètres du véhicule → Éclairage et ambiance</span>.</li></ol></div>
       <ul>
         <li>La <b>molette</b> au bout du commodo gauche sélectionne : arrêt, feux de position, <b>AUTO</b> et feux de croisement.</li>
         <li><b>Feux de route</b> : poussez le commodo vers l'avant. <b>Appel de phare</b> : tirez-le vers vous.</li>
@@ -536,6 +562,7 @@ window.GUIDE = [
       <p><b>Follow me home</b> : les phares restent allumés environ 10 s après votre départ. La durée se règle dans <span class="path">Paramètres du véhicule → Éclairage et ambiance</span>.</p>`,
       k: "phares feux croisement route antibrouillard clignotant hauteur" },
     { t: "Essuie-glaces", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Essuie-glace automatique : <span class="path">Paramètres du véhicule → Message d'accueil</span> → « Essuie-glace automatique ».</li><li>Pour changer les balais : <span class="path">État du véhicule → Révision</span> → position d'entretien. Les bras se lèvent et restent en haut.</li></ol></div>
       <ul>
         <li>Commodo droit : <b>arrêt</b>, <b>intermittent/auto</b>, <b>lent</b> et <b>rapide</b>, plus un balayage unique.</li>
         <li><b>Lave-glace</b> : tirez le commodo vers vous.</li>
@@ -545,17 +572,55 @@ window.GUIDE = [
       <div class="note">Utilisez un vrai liquide lave-glace, avec antigel en hiver. L'eau seule ou un détergent peuvent abîmer la pompe.</div>`,
       k: "essuie glace pluie lave glace arrière" },
     { t: "Volant : boutons et réglages", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>Volant chauffant</b> : icône dans les raccourcis (barre du haut), commande vocale, ou <span class="path">Paramètres du véhicule → Climatisation</span>.</li><li><b>Direction Confort/Sport</b> : <span class="path">Paramètres du véhicule → Châssis intelligent</span>.</li><li><b>Bouton personnalisable</b> : maintenez-le appuyé et choisissez sa fonction.</li></ol></div>
       <ul>
         <li><b>À gauche</b> : régulateur (ACC/ICC), vitesse et distance.</li>
         <li><b>À droite</b> : molette multimédia et menus du combiné, téléphone, commande vocale et un <b>bouton personnalisable</b>. Appui long pour choisir sa fonction : rotation de l'écran, photo dashcam ou verrouillage.</li>
-        <li><b>Volant chauffant</b> (selon version) : se coupe tout seul après 30 minutes.</li>
+        <li><b>Volant chauffant</b> : se coupe tout seul après 30 minutes.</li>
         <li><b>Direction plus ferme</b> : choisissez le mode <b>Sport</b> dans <span class="path">Paramètres du véhicule → Châssis intelligent</span>. C'est conseillé si le volant vous paraît trop léger sur autoroute.</li>
         <li>Le bouton <b>ODO/TRIP</b> fait défiler les compteurs : totalisateur, trajets A et B, trajet HEV, trajet EV.</li>
       </ul>`,
       k: "volant boutons chauffant direction sport confort trip compteur" },
+    { t: "Sièges : chauffage, ventilation, mémoire", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>Chauffage / ventilation</b> : faites glisser la barre du haut de l'écran et touchez l'icône du siège, ou demandez-le à la voix, ou <span class="path">Paramètres du véhicule → Sièges → Ventilation/chauffage du siège avant</span>.</li><li><b>Mémoriser votre position</b> : voiture allumée et à l'arrêt, réglez siège et rétroviseurs, puis <b>maintenez Position 1 ou 2</b> (<span class="path">Paramètres du véhicule → Siège → Réglage du siège</span>).</li><li><b>Rappeler une position</b> : en P, appuyez sur Position 1 ou 2.</li></ol></div>
+      <p>Le siège conducteur recule tout seul à l'arrêt quand vous ouvrez la porte, pour sortir plus facilement, puis revient à votre réglage. Cette fonction se désactive dans l'écran.</p>
+      <div class="note">Le siège passager est aussi chauffant et ventilé. La mémoire (Position 1 et 2) ne concerne que le conducteur.</div>
+      <div class="note">Ne réglez jamais le siège en roulant, et ne mettez rien sous le siège : il bouge tout seul.</div>`,
+      k: "siège chauffant ventilé mémoire position 1 2 réglage" },
+    { t: "Rétroviseurs", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>Réglage</b> : sur la porte conducteur, choisissez le rétro gauche ou droit, puis orientez-le avec le bouton de réglage.</li><li><b>Rabattre / déplier</b> : bouton de rabattement électrique sur la porte.</li><li><b>Rabattement automatique au verrouillage</b> : laissez l'option AUTO des rétroviseurs activée.</li></ol></div>
+      <div class="note">Rétroviseur gelé : utilisez un dégivrant en spray, ne forcez pas le moteur.</div>`,
+      k: "rétroviseur rabattre réglage miroir" },
+    { t: "Affichage tête haute (HUD)", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Il est activé par défaut. Pour le couper ou le régler : <span class="path">ADAS</span> → HUD.</li><li>Ajustez la <b>hauteur</b> de l'image, la <b>luminosité</b> et l'<b>inclinaison</b>.</li><li>Choisissez le mode <b>classique</b> ou <b>neige</b> (plus lisible sur fond blanc).</li></ol></div>
+      <p>Le HUD projette la vitesse, la limite détectée, le régulateur et les alertes (voie, angle mort) dans votre champ de vision. Les réglages sont conservés au redémarrage.</p>`,
+      k: "hud tête haute pare-brise affichage projection" },
+    { t: "Réglages utiles de l'écran", h: `
+      <table>
+        <tr><th>Pour…</th><th>Allez dans…</th></tr>
+        <tr><td>Changer la langue</td><td><span class="path">Paramètres système → Plus → Langue</span></td></tr>
+        <tr><td>Couper le Wi-Fi</td><td><span class="path">Paramètres système → Internet → WLAN</span></td></tr>
+        <tr><td>Autonomie en km ou en %</td><td><span class="path">Nouvelle énergie</span></td></tr>
+        <tr><td>Accès rapide (siège, volant chauffant, son…)</td><td>glisser la barre du haut vers le bas</td></tr>
+        <tr><td>Commande vocale</td><td>dire « Hi BYD » puis votre demande</td></tr>
+        <tr><td>Politique de confidentialité</td><td><span class="path">Paramètres du véhicule → Paramètres système → Plus</span></td></tr>
+      </table>`,
+      k: "écran langue wifi réglages raccourcis vocal" },
+    { t: "Téléphone : CarPlay, Android Auto, USB, induction", h: `
+      <div class="how"><b>Comment faire</b><ol><li><b>CarPlay / Android Auto sans fil</b> : activez Bluetooth et Wi-Fi sur le téléphone, puis lancez l'appairage depuis l'écran de la voiture et acceptez sur le téléphone.</li><li><b>Recharge sans fil</b> : posez le téléphone à plat sur le socle à induction de la console (15 W).</li><li>Pour reconnecter plus tard, il suffit de monter avec Bluetooth et Wi-Fi activés.</li></ol></div>
+      <table>
+        <tr><td>Ports USB avant</td><td>2 × USB-C (18 W et 60 W). Branchez un ordinateur portable sur le port 60 W.</td></tr>
+        <tr><td>Ports USB arrière</td><td>2 × USB-C 18 W</td></tr>
+        <tr><td>Socle à induction</td><td>15 W</td></tr>
+        <tr><td>Prise 12 V</td><td>pour un compresseur ou une glacière</td></tr>
+      </table>
+      <p>L'écran central de 15,6" pivote électriquement (portrait ou paysage), avec le bouton personnalisable du volant ou dans l'écran.</p>
+      <div class="note">Si le socle chauffe, la charge ralentit. Retirez la coque du téléphone si elle est épaisse ou métallique.</div>`,
+      k: "carplay android auto usb induction chargeur téléphone écran rotatif" },
     { t: "Climatisation", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Touchez le bouton <b>AUTO</b> dans l'écran, puis réglez la température.</li><li>Dégivrage rapide : bouton dégivrage avant.</li><li>À distance : app BYD, carte « Climatisation ».</li></ol></div>
       <ul>
-        <li>Les commandes sont dans l'écran : AUTO, A/C, dégivrage avant et arrière, recyclage ou air frais, ventilation, bi-zone, sièges chauffants et ventilés (selon version).</li>
+        <li>Les commandes sont dans l'écran : AUTO, A/C, dégivrage avant et arrière, recyclage ou air frais, ventilation, bi-zone, sièges avant chauffants et ventilés.</li>
         <li><b>Climatiser avant de partir</b> : à distance, depuis l'application BYD ou la clé.</li>
         <li>On peut aussi utiliser la voix : « Hi BYD… ».</li>
       </ul>
@@ -565,7 +630,8 @@ window.GUIDE = [
       <ul>
         <li><b>Bouton SOS</b> : un appui lance l'appel d'urgence. Un nouvel appui dans les <b>5 secondes</b> l'annule si c'était une erreur.</li>
         <li>En cas d'accident grave ou d'airbag déclenché, l'appel part <b>automatiquement</b> et ne peut pas être annulé.</li>
-        <li><b>Airbag passager</b> (selon version) : un interrupteur permet de le couper, obligatoire pour un siège bébé dos à la route à l'avant. Le voyant « PASSENGER AIRBAG OFF » confirme. Pensez à le réactiver pour un adulte.</li>
+        <li><b>Sièges enfant</b> : fixations ISOFIX / i-Size aux deux places arrière latérales <b>et</b> au siège passager avant.</li>
+        <li><b>Airbag passager</b> : un interrupteur permet de le couper, obligatoire pour un siège bébé dos à la route à l'avant. Le voyant « PASSENGER AIRBAG OFF » confirme. Pensez à le réactiver pour un adulte.</li>
       </ul>`,
       k: "ecall sos urgence airbag passager siège bébé" },
     { t: "Application BYD", h: `
@@ -578,8 +644,9 @@ window.GUIDE = [
       <p>Si plusieurs voitures sont sur le même compte, touchez le nom du véhicule, en haut à gauche, pour passer de l'une à l'autre.</p>`,
       k: "application app byd smartphone distance" },
     { t: "Toit ouvrant & éclairage d'ambiance", h: `
+      <div class="how"><b>Comment faire</b><ol><li>Toit : commutateur du toit ouvrant, appuis successifs (entrouvert, 2/3, ouvert).</li><li>Ambiance : <span class="path">Paramètres du véhicule → Lumières</span>. Elle peut aussi suivre le rythme de la musique.</li></ol></div>
       <ul>
-        <li><b>Toit ouvrant</b> (selon version) : un appui l'entrouvre, le suivant l'ouvre aux deux tiers, le dernier en entier. Le rideau pare-soleil a ses propres boutons.</li>
+        <li><b>Toit ouvrant panoramique</b> : un appui l'entrouvre, le suivant l'ouvre aux deux tiers, le dernier en entier. Le vélum occultant électrique a ses propres boutons.</li>
         <li><b>Éclairage d'ambiance</b> : couleur, luminosité et zones dans <span class="path">Paramètres du véhicule → Lumières</span>.</li>
       </ul>`,
       k: "toit ouvrant pare-soleil ambiance lumière" }
@@ -616,10 +683,9 @@ window.GUIDE = [
       k: "pneus pression gonflage 2.5 bar dimension 235 50 r19" },
     { t: "Huile et liquides", h: `
       <table>
-        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
-        <tr><td>Huile moteur</td><td>0W-20 API SP / ACEA C5, 3,0 L</td><td>0W-20 SP / C5, 3,7 L avec filtre</td></tr>
-        <tr><td>Huile de boîte EHS</td><td>EHSF-2LV, 3,0 L</td><td>EHSF-2LV, 3,7 L</td></tr>
-        <tr><td>Liquide de frein</td><td colspan="2">environ 970 mL</td></tr>
+        <tr><td>Huile moteur</td><td>0W-20 (API SP ou ACEA C5), 3,0 L</td></tr>
+        <tr><td>Huile de boîte EHS</td><td>EHSF-2LV, 3,0 L</td></tr>
+        <tr><td>Liquide de frein</td><td>environ 970 mL</td></tr>
       </table>
       <p>Vous pouvez contrôler vous-même : liquide de refroidissement (vase d'expansion, moteur <b>froid</b>), liquide de frein et lave-glace.</p>
       <div class="warn">Ne touchez jamais aux câbles <b>orange</b> : c'est la haute tension. N'ouvrez pas le vase d'expansion moteur chaud.</div>`,
@@ -689,36 +755,68 @@ window.GUIDE = [
   ]
 },
 {
-  id: "fiche", title: "Fiche technique", sub: "Dimensions, poids, moteurs", color: "#94a3b8",
+  id: "fiche", title: "Ma voiture", sub: "Boost · Obsidian Black · intérieur brun noisette", color: "#c08552",
   icon: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   topics: [
-    { t: "Dimensions", h: `
+    { t: "Ma configuration", h: `
       <table>
-        <tr><td>Longueur</td><td>4 775 mm</td></tr>
-        <tr><td>Largeur (sans rétroviseurs)</td><td>1 890 mm</td></tr>
-        <tr><td>Hauteur</td><td>1 670 mm</td></tr>
+        <tr><td>Finition</td><td><b>Boost</b> (traction, roues avant)</td></tr>
+        <tr><td>Couleur</td><td><b>Obsidian Black</b> (noir métallisé)</td></tr>
+        <tr><td>Intérieur</td><td><b>Noir / Brun Noisette</b>, sellerie TEP</td></tr>
+        <tr><td>Jantes</td><td>alliage bi-ton 19", pneus 235/50 R19</td></tr>
+        <tr><td>Clés fournies</td><td>2 clés intelligentes</td></tr>
+      </table>
+      <p>Sur la Boost, tout est de série : toit panoramique avec vélum électrique, affichage tête haute, caméra 360°, sièges avant chauffants et ventilés, volant chauffant, hayon électrique, son Infinity 10 haut-parleurs, V2L…</p>
+      <div class="note">Pour la peinture noire : utilisez des microfibres propres et un shampoing doux. Les micro-rayures se voient plus vite sur un noir.</div>`,
+      k: "configuration couleur noir obsidian intérieur brun noisette finition boost" },
+    { t: "Autonomie & consommation", h: `
+      <table>
+        <tr><td>Autonomie électrique (mixte)</td><td><b>80 km</b></td></tr>
+        <tr><td>Autonomie électrique (ville)</td><td><b>116 km</b></td></tr>
+        <tr><td>Autonomie totale (électrique + essence)</td><td>1 080 km</td></tr>
+        <tr><td>Consommation électrique</td><td>19,0 kWh/100 km (mixte), 15,0 en ville</td></tr>
+        <tr><td>Essence, batterie vide</td><td>4,7 à 4,8 L/100 km, environ 7 L sur autoroute rapide</td></tr>
+        <tr><td>Essence, cycle pondéré officiel</td><td>2,2 L/100 km</td></tr>
+        <tr><td>Réservoir</td><td>60 L, sans plomb 95 E10</td></tr>
+      </table>
+      <p>Ce sont des valeurs d'homologation WLTP. En vrai, le froid, la clim, l'autoroute et le style de conduite les font baisser.</p>`,
+      k: "autonomie consommation kwh litre 80 km réservoir 60" },
+    { t: "Recharge : puissances et durées", h: `
+      <table>
+        <tr><td>Prise</td><td>Combo <b>CCS 2</b> (AC et DC sur la même trappe)</td></tr>
+        <tr><td>AC maximum</td><td><b>11 kW</b> (borne triphasée)</td></tr>
+        <tr><td>AC 11 kW, de 15 à 100 %</td><td><b>environ 2 h</b></td></tr>
+        <tr><td>DC maximum</td><td><b>18 kW</b></td></tr>
+        <tr><td>DC, de 30 à 80 %</td><td><b>environ 35 min</b></td></tr>
+      </table>
+      <p>Sur une prise domestique ou une borne monophasée, comptez nettement plus longtemps. Le temps restant s'affiche toujours au tableau de bord.</p>
+      <div class="note">En DC, la voiture plafonne à 18 kW : inutile de payer une borne « ultra-rapide », elle ne chargera pas plus vite. Une borne AC 11 kW fait presque aussi bien pour moins cher.</div>`,
+      k: "recharge puissance 11 kw 18 kw ccs durée temps" },
+    { t: "Performances & moteurs", h: `
+      <table>
+        <tr><td>Puissance totale</td><td><b>160 kW (218 ch)</b>, 300 Nm</td></tr>
+        <tr><td>Moteur essence</td><td>1,5 L atmosphérique, 4 cylindres, 72 kW (98 ch), 122 Nm</td></tr>
+        <tr><td>Moteur électrique</td><td>145 kW (197 ch), 300 Nm, synchrone à aimants permanents</td></tr>
+        <tr><td>Batterie</td><td>BYD Blade LFP, <b>18,3 kWh</b>, 339 V</td></tr>
+        <tr><td>0 à 100 km/h</td><td>8,9 s</td></tr>
+        <tr><td>Vitesse maximale</td><td>170 km/h</td></tr>
+        <tr><td>Boîte</td><td>automatique, traction</td></tr>
+        <tr><td>Norme</td><td>Euro 6e-bis, 50 g CO₂/km (classe A)</td></tr>
+      </table>`,
+      k: "puissance ch kw moteur batterie blade 18.3 kwh 0 100 vitesse" },
+    { t: "Dimensions, poids, coffre", h: `
+      <table>
+        <tr><td>Longueur × largeur × hauteur</td><td>4 775 × 1 890 × 1 670 mm</td></tr>
+        <tr><td>Largeur avec rétroviseurs</td><td>2 085 mm</td></tr>
         <tr><td>Empattement</td><td>2 765 mm</td></tr>
-        <tr><td>Angles d'attaque / de sortie</td><td>19° / 21°</td></tr>
-        <tr><td>Places</td><td>5</td></tr>
-      </table>`,
-      k: "dimensions longueur largeur hauteur" },
-    { t: "Poids et capacités", h: `
-      <table>
-        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
-        <tr><td>Poids à vide</td><td>1 940 kg</td><td>2 100 kg</td></tr>
-        <tr><td>Poids total autorisé</td><td>2 350 kg</td><td>2 510 kg</td></tr>
-        <tr><td>Remorque freinée</td><td>750 kg</td><td>1 300 kg</td></tr>
-        <tr><td>Vitesse maximale</td><td>≥ 170 km/h</td><td>≥ 180 km/h</td></tr>
-      </table>`,
-      k: "poids ptac vitesse max" },
-    { t: "Moteurs et batterie", h: `
-      <table>
-        <tr><th></th><th>2 roues motrices</th><th>4 roues motrices</th></tr>
-        <tr><td>Moteur essence</td><td>1,5 L atmosphérique, 72 kW</td><td>1,5 L turbo, 96 kW</td></tr>
-        <tr><td>Moteur(s) électrique(s), puissance de pointe</td><td>145 kW / 300 Nm</td><td>avant 150 kW + arrière 120 kW</td></tr>
-        <tr><td>Batterie</td><td colspan="2">Lithium fer phosphate (LFP), 54 Ah</td></tr>
-      </table>`,
-      k: "puissance kw moteur batterie lfp" }
+        <tr><td>Rayon de braquage</td><td>5,5 m</td></tr>
+        <tr><td>Coffre</td><td><b>450 L</b>, et 1 465 L banquette rabattue (40/60)</td></tr>
+        <tr><td>Poids à vide / total autorisé</td><td>1 940 kg / 2 350 kg</td></tr>
+        <tr><td>Charge sur le toit</td><td>75 kg maximum</td></tr>
+        <tr><td>Remorque freinée / non freinée</td><td>750 kg / 750 kg</td></tr>
+      </table>
+      <div class="note">Parking ou garage étroit : avec les rétroviseurs dépliés, la voiture fait 2,08 m de large.</div>`,
+      k: "dimensions longueur largeur coffre litres poids toit braquage" }
   ]
 }
 ];
@@ -744,9 +842,9 @@ window.GUIDE = [
 
   function home(){
     T.innerHTML = DEF_T; B.hidden = true;
-    const quick = [['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus']];
+    const quick = [['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus'],['fiche',2,'⚡ Temps de charge']];
     V.innerHTML =
-      '<section class="hero"><h1>Votre SEAL U DM-i, en clair</h1><p>Les fonctions de la voiture expliquées simplement, sans les 300 pages du manuel.</p>'+
+      '<section class="hero"><h1>Votre SEAL U DM-i, en clair</h1><p>Boost · Obsidian Black · intérieur brun noisette. Les fonctions expliquées simplement, sans les 300 pages du manuel.</p>'+
       '<div class="quick">'+quick.map(q=>'<a class="chip" href="#'+q[0]+'-'+q[1]+'">'+q[2]+'</a>').join('')+'</div></section>'+
       '<button class="install" id="inst">Installer l\'application sur ce téléphone</button>'+
       '<div class="grid">'+G.map(s=>'<a class="tile" href="#'+s.id+'">'+icon(s)+'<div><b>'+s.title+'</b><br><span>'+s.sub+'</span></div></a>').join('')+'</div>'+
