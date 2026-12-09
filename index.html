@@ -90,6 +90,15 @@ th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;le
 .fig .tl{font-size:10px}.fig .ts{font-size:8px;font-weight:600;fill:var(--mut)}.fig .tk{font-size:11px;font-weight:800}.fig .big{font-size:20px;font-weight:700}
 .fig .mk circle{fill:var(--acc)}.fig .mk text{fill:#fff;font-size:10px;font-weight:800}
 ol.leg{padding-left:24px}ol.leg li::marker{color:var(--acc);font-weight:800}
+.say{font-weight:650}.en{display:block;color:var(--mut);font-size:12.5px}
+ul.cmds{list-style:none;padding-left:0}ul.cmds li{padding:7px 10px;border-left:3px solid var(--acc);background:var(--bg2);border-radius:8px;margin-bottom:6px}
+.ver{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.ver b{color:var(--tx)}
+.vbtn{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:20;background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;gap:10px;align-items:center}
+.upd.show{display:flex}.upd p{margin:0;flex:1;font-size:14px}.upd button{font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 14px;border-radius:999px;font-size:13.5px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
 .note,.warn,.lvl{border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:14.2px}
 .note{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc)}
 .warn{background:color-mix(in srgb,#ef4444 13%,transparent);border-left:3px solid #ef4444}
@@ -117,10 +126,15 @@ footer{max-width:760px;margin:10px auto 0;padding:0 16px;color:var(--mut);font-s
   </div>
 </header>
 <main id="view"></main>
+<div class="upd" id="upd"><p id="updtxt">Nouvelle version disponible</p><button id="updgo">Mettre à jour</button></div>
+<div class="toast" id="toast"></div>
 <footer>
+  <div class="ver">Version <b id="vnum"></b> · <span id="vdate"></span> <button class="vbtn" id="vchk">Rechercher une mise à jour</button></div>
+  <details class="news"><summary style="padding:8px 0;font-weight:600;cursor:pointer">Nouveautés</summary><ul id="vlog" style="padding-left:18px;margin:0 0 10px"></ul></details>
   Guide non officiel, rédigé à partir du manuel d'utilisation français du SEAL U DM-i (édition 2024). Contenu adapté à la finition Boost (traction). En cas de doute, le manuel BYD et votre concessionnaire font foi.
 </footer>
 <script>
+window.APPVER={"version": "1.6.1", "date": "9 déc. 2026", "note": "Recharge maison : prise renforcée 3,7 kW, budget et consignes pour l'électricien.", "log": [["1.6.1", "9 déc.", "Recharge maison détaillée pour 9 kVA et 50 km/jour : prise renforcée 16 A, budget, aides 2026, consignes pour l'électricien"], ["1.6.0", "9 déc.", "Rubrique Conduite autonome ? (niveaux, ICC vs ProPILOT du Qashqai, astuces autoroute) et conseil recharge personnalisé pour votre compteur 9 kVA"], ["1.5.0", "9 déc.", "Hi BYD et ses commandes vocales, CarPlay et Android Auto, temps de charge sur prise classique, installation à la maison selon le compteur, version visible et recherche de mise à jour"], ["1.4.0", "9 déc.", "Poste de conduite : schémas du tableau de bord, console, volant, combiné, écran central"], ["1.3.0", "9 déc.", "Rubrique Ma voiture (brochure Boost), fiche téléphone, aides automatiques"], ["1.2.0", "9 déc.", "Encadrés Comment faire, sièges, rétroviseurs, HUD"], ["1.1.0", "9 déc.", "Adaptation à la finition Boost (traction)"], ["1.0.0", "9 déc.", "Première version"]]};
 /* Contenu du guide : résumé rédigé à partir du manuel d'utilisation FR du BYD SEAL U DM-i (édition 2024).
    Version adaptée à la finition Boost (traction, 2 roues motrices). */
 window.GUIDE = [
@@ -782,6 +796,7 @@ window.GUIDE = [
         <tr><td>Intérieur</td><td><b>Noir / Brun Noisette</b>, sellerie TEP</td></tr>
         <tr><td>Jantes</td><td>alliage bi-ton 19", pneus 235/50 R19</td></tr>
         <tr><td>Clés fournies</td><td>2 clés intelligentes</td></tr>
+        <tr><td>Compteur à la maison</td><td>9 kVA → prise renforcée conseillée (≈ 3 h par jour pour 50 km)</td></tr>
       </table>
       <p>Sur la Boost, tout est de série : toit panoramique avec vélum électrique, affichage tête haute, caméra 360°, sièges avant chauffants et ventilés, volant chauffant, hayon électrique, son Infinity 10 haut-parleurs, V2L…</p>
       <div class="note">Pour la peinture noire : utilisez des microfibres propres et un shampoing doux. Les micro-rayures se voient plus vite sur un noir.</div>`,
@@ -799,16 +814,60 @@ window.GUIDE = [
       <p>Ce sont des valeurs d'homologation WLTP. En vrai, le froid, la clim, l'autoroute et le style de conduite les font baisser.</p>`,
       k: "autonomie consommation kwh litre 80 km réservoir 60" },
     { t: "Recharge : puissances et durées", h: `
+      <p>Votre batterie fait <b>18,3 kWh</b>. Pour passer de 15 à 100 %, il faut y faire entrer environ 17 kWh, pertes comprises. Les durées selon la source :</p>
       <table>
-        <tr><td>Prise</td><td>Combo <b>CCS 2</b> (AC et DC sur la même trappe)</td></tr>
-        <tr><td>AC maximum</td><td><b>11 kW</b> (borne triphasée)</td></tr>
-        <tr><td>AC 11 kW, de 15 à 100 %</td><td><b>environ 2 h</b></td></tr>
-        <tr><td>DC maximum</td><td><b>18 kW</b></td></tr>
-        <tr><td>DC, de 30 à 80 %</td><td><b>environ 35 min</b></td></tr>
+        <tr><th>Source</th><th>Puissance</th><th>15 → 100 %</th></tr>
+        <tr><td>Prise classique, câble réglé sur 8 A</td><td>≈ 1,8 kW</td><td><b>≈ 9 h 30</b></td></tr>
+        <tr><td>Prise classique, câble réglé sur 10 A (conseil BYD)</td><td>≈ 2,3 kW</td><td><b>≈ 7 h 30</b></td></tr>
+        <tr><td>Prise renforcée (Green'Up, Witty Start) en 16 A</td><td>≈ 3,7 kW</td><td><b>un peu moins de 5 h</b></td></tr>
+        <tr><td>Wallbox monophasée 32 A</td><td>≈ 7,4 kW</td><td><b>≈ 2 h 30</b></td></tr>
+        <tr><td>Borne ou wallbox triphasée</td><td>11 kW</td><td><b>≈ 2 h</b> (chiffre BYD)</td></tr>
+        <tr><td>Borne rapide DC (CCS)</td><td>18 kW max</td><td><b>≈ 35 min</b> de 30 à 80 % (BYD)</td></tr>
       </table>
-      <p>Sur une prise domestique ou une borne monophasée, comptez nettement plus longtemps. Le temps restant s'affiche toujours au tableau de bord.</p>
+      <p>Seuls les deux derniers temps sont donnés par BYD. Les autres sont mes estimations. En pratique, une nuit sur prise classique suffit largement pour refaire le plein d'électricité. Par grand froid, ajoutez du temps : la batterie se réchauffe d'abord.</p>
       <div class="note">En DC, la voiture plafonne à 18 kW : inutile de payer une borne « ultra-rapide », elle ne chargera pas plus vite. Une borne AC 11 kW fait presque aussi bien pour moins cher.</div>`,
-      k: "recharge puissance 11 kw 18 kw ccs durée temps" },
+      k: "recharge puissance 11 kw 18 kw ccs durée temps prise classique 8a 10a green up wallbox" },
+    { t: "Installer la recharge à la maison", h: `
+      <p><b>Ce que dit le manuel</b> pour la prise domestique :</p>
+      <ul>
+        <li>Utilisez une <b>ligne dédiée 230 V / 10 A</b>, avec une <b>vraie prise de terre</b>.</li>
+        <li>Pas de rallonge, pas de multiprise abîmée, et ne laissez pas le câble enroulé pendant la charge (il chauffe).</li>
+        <li>Prise et câble secs et propres, sans trace de brûlure ni d'oxydation. Si la protection saute, n'insistez pas : faites vérifier.</li>
+      </ul>
+      <div class="how"><b>Votre cas : compteur 9 kVA, environ 50 km par jour</b><ol>
+       <li><b>Faites installer une prise renforcée</b>, du type <b>Legrand Green'Up</b> ou <b>Hager Witty Start</b>. Avec votre compteur et cette voiture, une wallbox ne vous apporterait rien de plus.</li>
+       <li><b>Pourquoi elle suffit</b> : la batterie est petite (18,3 kWh) et vos 50 km quotidiens consomment environ 10 kWh. En 16 A, la prise renforcée fournit jusqu'à 3,7 kW : environ <b>3 h de charge par jour</b>, et un peu moins de 5 h pour une recharge complète. Une nuit en heures creuses suffit largement.</li>
+       <li><b>Pourquoi pas une wallbox 7,4 kW</b> : elle mobiliserait presque tout votre abonnement de 9 kVA. Avec le chauffage ou le four en marche, le disjoncteur sauterait. Il faudrait passer à 12 kVA ou installer un délesteur, ce qui coûte plus cher pour gagner 1 h 30 de charge dont vous n'avez pas besoin.</li>
+       <li><b>Les aides</b> : le crédit d'impôt de 500 € pour les bornes a été supprimé au 1er janvier 2026. En maison individuelle, il ne reste que la TVA réduite (5,5 % pour une wallbox, 10 % pour une prise renforcée) et d'éventuelles aides locales.</li>
+      </ol></div>
+      <table>
+        <tr><th colspan="2">Budget prise renforcée</th></tr>
+        <tr><td>Prise</td><td>70 à 150 €</td></tr>
+        <tr><td>Pose par un électricien qualifié IRVE</td><td>200 à 350 €</td></tr>
+        <tr><td><b>Total</b></td><td><b>300 à 500 €</b>, selon la distance au tableau électrique</td></tr>
+      </table>
+      <div class="how"><b>Ce qu'il faut demander à l'électricien</b><ol>
+       <li>Une <b>ligne dédiée</b> depuis le tableau, avec un <b>disjoncteur 20 A</b> et un <b>différentiel 30 mA de type A</b> (ou F, selon ce que préconise le fabricant de la prise).</li>
+       <li>Une prise installée <b>au plus près de la place de parking</b>, pour ne jamais avoir besoin de rallonge.</li>
+       <li>La <b>programmation en heures creuses</b>, depuis la voiture (fiche « Programmer la recharge ») ou avec le contacteur jour/nuit.</li>
+      </ol></div>
+      <div class="note">Pour profiter des 16 A, votre câble de recharge doit les accepter. Les câbles Mode 2 ont souvent un réglage de courant (8, 10 ou 16 A) : sur une prise renforcée, réglez-le au maximum. Sur une prise ordinaire, restez en 8 ou 10 A.</div>
+      <p><b>Choisir selon votre compteur</b> (puissance souscrite, indiquée sur la facture ou l'écran du Linky) :</p>
+      <table>
+        <tr><th>Compteur</th><th>Solution conseillée</th></tr>
+        <tr><td>Monophasé <b>6 kVA</b></td><td>Prise classique en 8 A, ou prise renforcée <b>la nuit</b> sans gros appareils en même temps (four, plaques, ballon d'eau chaude)</td></tr>
+        <tr style="background:color-mix(in srgb,var(--acc) 16%,transparent)"><td>Monophasé <b>9 kVA</b> ← <b>vous</b></td><td><b>Prise renforcée</b> (≈ 3,7 kW) : le meilleur rapport prix / confort pour une batterie de 18 kWh</td></tr>
+        <tr><td>Monophasé <b>12 kVA</b> et plus</td><td>Wallbox 7,4 kW possible, idéalement avec <b>délestage</b> (elle baisse sa puissance quand la maison consomme)</td></tr>
+        <tr><td><b>Triphasé</b></td><td>Wallbox 11 kW : charge complète en ≈ 2 h, la pleine puissance de votre voiture</td></tr>
+      </table>
+      <ul>
+        <li>Une wallbox de plus de 3,7 kW doit être posée par un <b>électricien qualifié IRVE</b>. C'est obligatoire et souvent demandé par l'assurance.</li>
+        <li>Une prise renforcée ou une wallbox se met sur un <b>circuit dédié</b>, avec son propre disjoncteur et un différentiel 30 mA adapté (type A, F ou B selon le matériel).</li>
+        <li>Avec un tarif <b>heures creuses</b>, programmez la charge (fiche « Programmer la recharge ») pour payer moins cher.</li>
+        <li>Pour une batterie de 18 kWh, une wallbox n'est pas indispensable : une prise renforcée recharge tout en une nuit.</li>
+      </ul>
+      <div class="note">Vérifiez que vous avez bien le <b>câble de recharge domestique</b> (Mode 2, avec boîtier). Selon les offres, il est fourni ou vendu en accessoire.</div>`,
+      k: "installation maison prise renforcée green up wallbox compteur linky kva monophasé triphasé irve heures creuses" },
     { t: "Performances & moteurs", h: `
       <table>
         <tr><td>Puissance totale</td><td><b>160 kW (218 ch)</b>, 300 Nm</td></tr>
@@ -997,6 +1056,189 @@ window.GUIDE.unshift({
 });
 })();
 
+/* Section « Voix & CarPlay » */
+(function(){
+const P=x=>`<span class="path">${x}</span>`;
+const cmd=(fr,en)=>`<li><span class="say">« ${fr} »</span>${en?` <small class="en">EN : “${en}”</small>`:''}</li>`;
+
+window.GUIDE.splice(1,0,{
+ id:"voix", title:"Hi BYD & CarPlay", sub:"Commandes vocales, CarPlay, Android Auto", color:"#a3e635",
+ icon:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ topics:[
+ {t:"Hi BYD : réveiller l'assistant", h:`
+  <div class="how"><b>Comment faire</b><ol>
+   <li>Dites clairement <b>« Hi, BYD »</b>, attendez l'animation d'écoute à l'écran, puis faites votre demande.</li>
+   <li>Ou appuyez brièvement sur le <b>bouton vocal du volant</b> (côté droit).</li>
+   <li>Ou touchez l'<b>icône micro</b> de l'écran central.</li>
+  </ol></div>
+  <p>L'assistant BYD répond aux demandes de navigation, de musique, radio et DAB+, d'appels et de commande des équipements de la voiture. L'écran peut être réglé en <b>français ou en anglais</b> (${P("Paramètres système → Plus → Langue")}).</p>
+  <ul>
+   <li>Parlez naturellement, sans crier, et donnez des consignes précises (« 21 degrés » plutôt que « il fait chaud »).</li>
+   <li>Si la demande n'est pas comprise, réappuyez sur le bouton du volant et reformulez.</li>
+   <li>Sur autoroute, fermez les vitres : le bruit du vent gêne le micro situé au plafonnier.</li>
+   <li>Évitez que les passagers parlent en même temps.</li>
+  </ul>
+  <div class="note">La phrase de réveil reste « Hi, BYD » même en français. Si une commande en français n'est pas reconnue, essayez la version anglaise indiquée dans les fiches suivantes.</div>`,
+  k:"hi byd assistant vocal réveil micro langue"},
+ {t:"Climat, sièges, confort", h:`
+  <ul class="cmds">
+   ${cmd("Règle la température à 21 degrés","Set the temperature to 21 degrees")}
+   ${cmd("Allume la climatisation / Éteins la climatisation","Turn on / off the air conditioning")}
+   ${cmd("Augmente la ventilation","Increase fan speed")}
+   ${cmd("Active le dégivrage arrière","Turn on rear defrost")}
+   ${cmd("Active la ventilation du siège conducteur","Turn on the seat ventilation for the driver")}
+   ${cmd("Active le chauffage des sièges","Turn on seat heating")}
+   ${cmd("Active le chauffage du volant","Turn on steering wheel heating")}
+  </ul>
+  <p>Le manuel confirme le pilotage vocal de la climatisation, de la ventilation et du chauffage des sièges, ainsi que du volant chauffant.</p>`,
+  k:"vocal clim température siège chauffant ventilé volant dégivrage"},
+ {t:"Voiture : vitres, toit, lumière, écran, charge", h:`
+  <ul class="cmds">
+   ${cmd("Ouvre les vitres / Ferme les vitres","Open / Close the windows")}
+   ${cmd("Ouvre le toit ouvrant","Open the sunroof")}
+   ${cmd("Allume l'éclairage d'ambiance","Turn on the ambient lighting")}
+   ${cmd("Tourne l'écran","Rotate the screen")}
+   ${cmd("Active la charge intelligente","Turn on the Smart Charging")}
+   ${cmd("Désactive la charge intelligente","Turn off the Smart Charging")}
+   ${cmd("Quel est le niveau de batterie ?","What's the battery level?")}
+  </ul>
+  <div class="note">Les commandes de la charge intelligente figurent dans le manuel français. Les autres (toit, vitres, rotation, batterie) sont citées par BYD ou par des propriétaires sur d'autres modèles BYD : elles dépendent de la version logicielle et peuvent arriver avec une mise à jour.</div>`,
+  k:"vocal vitres toit ambiance écran rotation charge batterie"},
+ {t:"Navigation, musique, téléphone", h:`
+  <p><b>Navigation</b> (GPS de la voiture) :</p>
+  <ul class="cmds">
+   ${cmd("Rentrer à la maison","Go home")}
+   ${cmd("Navigue vers… [adresse ou lieu]","Navigate to…")}
+   ${cmd("Trouve une borne de recharge à proximité","Find a charging station nearby")}
+   ${cmd("Trouve une station-service","Find a petrol station")}
+  </ul>
+  <p>« Rentrer à la maison » ne marche qu'après avoir enregistré l'adresse « Domicile » dans la navigation.</p>
+  <p><b>Musique et radio</b> :</p>
+  <ul class="cmds">
+   ${cmd("Écouter de la musique","Play music")}
+   ${cmd("Lance la radio DAB","Start DAB+")}
+   ${cmd("Chanson suivante","Next song")}
+   ${cmd("Monte le volume / Baisse le volume","Volume up / down")}
+  </ul>
+  <p><b>Téléphone</b> (Bluetooth connecté, contacts synchronisés) :</p>
+  <ul class="cmds">
+   ${cmd("Passer un appel","Make a call")}
+   ${cmd("Appelle [nom du contact]","Call [name]")}
+   ${cmd("Décroche / Refuse l'appel","Answer / Reject the call")}
+  </ul>`,
+  k:"vocal navigation maison gps musique radio dab appel téléphone contact"},
+ {t:"Ce que Hi BYD ne fait pas (et quoi utiliser)", h:`
+  <table>
+   <tr><th>Il ne sait pas…</th><th>Utilisez plutôt…</th></tr>
+   <tr><td>écrire ou envoyer des SMS, lire vos e-mails</td><td>Siri dans CarPlay (« Dis Siri, envoie un message à… »)</td></tr>
+   <tr><td>piloter Spotify, WhatsApp, Waze…</td><td>CarPlay ou Android Auto avec Siri / Google</td></tr>
+   <tr><td>activer l'ACC ou le maintien de voie</td><td>les boutons du volant ou le menu ADAS</td></tr>
+   <tr><td>verrouiller ou déverrouiller la voiture de l'intérieur</td><td>le bouton de verrouillage central de la porte</td></tr>
+  </table>
+  <p><b>Règle simple</b> : « Hi BYD » pour <b>la voiture</b> (clim, sièges, vitres, charge, GPS intégré), <b>Siri / Google</b> pour <b>vos applis</b> (messages, Spotify, Waze).</p>
+  <div class="note"><b>À venir</b> : BYD déploie en 2026 un nouvel assistant conversationnel à base d'IA (technologie Cerence), d'abord sur l'ATTO 2 DM-i puis sur d'autres modèles. Il comprend des demandes plus naturelles et enchaînées. S'il arrive sur le SEAL U, ce sera par mise à jour à distance.</div>`,
+  k:"limites sms whatsapp spotify siri ia cerence nouveauté"},
+ {t:"CarPlay : tout ce qu'on peut faire", h:`
+  <p>Avec CarPlay sans fil, l'iPhone s'affiche dans la grande zone de l'écran central. Ce qu'on peut y mettre :</p>
+  <table>
+   <tr><th>Usage</th><th>Applis compatibles (exemples)</th></tr>
+   <tr><td><b>Navigation</b></td><td>Plans, Waze, Google Maps</td></tr>
+   <tr><td><b>Musique et audio</b></td><td>Apple Music, Spotify, Deezer, Podcasts, Audible, applis de radio</td></tr>
+   <tr><td><b>Appels et messages</b></td><td>Téléphone, Messages, WhatsApp (lecture et dictée par Siri)</td></tr>
+   <tr><td><b>Recharge et stationnement</b></td><td>applis de bornes de recharge et de paiement du stationnement compatibles CarPlay</td></tr>
+   <tr><td><b>Organisation</b></td><td>Calendrier (rendez-vous du jour, itinéraire en un geste), Rappels</td></tr>
+  </table>
+  <p><b>Depuis iOS 26</b> :</p>
+  <ul>
+   <li><b>Widgets</b> : un écran dédié affiche les widgets de vos applis iPhone (météo, calendrier, domotique…), même si l'appli n'est pas « CarPlay ».</li>
+   <li><b>Activités en direct</b> : suivi d'une livraison, d'un vol ou d'un score, à côté du GPS et de la musique.</li>
+   <li>Réactions rapides aux messages (Tapbacks) et conversations épinglées.</li>
+   <li>Nouveau design « Liquid Glass » et nouveaux fonds d'écran.</li>
+  </ul>
+  <div class="note">La vidéo ne s'affiche pas dans CarPlay en roulant. Le GPS de la voiture et celui de CarPlay sont indépendants : choisissez-en un pour éviter deux guidages en même temps.</div>`,
+  k:"carplay applis waze spotify whatsapp widgets activités en direct ios 26"},
+ {t:"Personnaliser CarPlay depuis l'iPhone", h:`
+  <div class="how"><b>Comment faire</b><ol>
+   <li><b>Ordre des icônes</b> : sur l'iPhone, ${P("Réglages → Général → CarPlay")}, touchez votre voiture puis <b>Personnaliser</b>. Glissez pour réorganiser, « − » pour masquer une appli.</li>
+   <li><b>Widgets</b> (iOS 26) : même menu, rubrique <b>Widgets</b>, pour choisir et empiler ceux à afficher.</li>
+   <li><b>Fond d'écran</b> : même menu, <b>Fond d'écran</b>.</li>
+   <li><b>Pas de notifications en conduisant</b> : ${P("Réglages → Concentration → Conduite")}, activation automatique avec CarPlay.</li>
+   <li><b>Lecture des messages à voix haute</b> : ${P("Réglages → Notifications → Annoncer les notifications → CarPlay")}.</li>
+   <li><b>Siri</b> : « Dis Siri » ou appui long sur l'icône Siri dans CarPlay.</li>
+  </ol></div>
+  <p>Toute appli compatible installée sur l'iPhone apparaît automatiquement dans CarPlay. Pour en ajouter une, installez-la simplement sur le téléphone.</p>`,
+  k:"personnaliser carplay icônes ordre widgets fond écran concentration conduite annoncer messages"},
+ {t:"Android Auto (téléphones Android)", h:`
+  <div class="how"><b>Comment faire</b><ol>
+   <li>Installez ou mettez à jour <b>Android Auto</b>, puis activez Bluetooth et Wi-Fi.</li>
+   <li>Lancez l'appairage depuis l'écran de la voiture et acceptez sur le téléphone.</li>
+   <li><b>Personnaliser</b> : sur le téléphone, ouvrez les ${P("Paramètres Android Auto → Personnaliser le lanceur")} pour choisir et ordonner les applis.</li>
+  </ol></div>
+  <ul>
+   <li>Applis courantes : Google Maps, Waze, Spotify, Deezer, YouTube Music, WhatsApp, Messages, applis de podcasts.</li>
+   <li>Commande vocale : « Ok Google » ou l'icône micro (Assistant Google / Gemini selon le téléphone).</li>
+  </ul>`,
+  k:"android auto google maps assistant gemini lanceur"}
+ ]
+});
+})();
+
+/* Section « Conduite autonome ? » */
+(function(){
+const P=x=>`<span class="path">${x}</span>`;
+const i=window.GUIDE.findIndex(s=>s.id==="adas");
+window.GUIDE.splice(i+1,0,{
+ id:"autonome", title:"Conduite autonome ?", sub:"Ce que fait vraiment l'ICC, comparaison Qashqai", color:"#f472b6",
+ icon:'<path d="M5 17h14l-1.5-5h-11L5 17Z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 3v4M9 5l3-2 3 2"/>',
+ topics:[
+ {t:"Votre SEAL U conduit-elle toute seule ?", h:`
+  <p><b>Non.</b> Comme toutes les voitures vendues en Europe à ce prix, votre Boost fait de la <b>conduite assistée de niveau 2</b> : elle tient la vitesse, la distance et la voie, mais <b>vous restez le conducteur</b>, mains sur le volant et yeux sur la route.</p>
+  <table>
+   <tr><th>Niveau</th><th>Ce que ça veut dire</th><th>Exemple</th></tr>
+   <tr><td><b>1</b></td><td>La voiture gère la vitesse <i>ou</i> la direction</td><td>ACC seul</td></tr>
+   <tr><td><b>2</b></td><td>Vitesse <i>et</i> direction ensemble, conducteur responsable, mains sur le volant</td><td><b>ICC de votre SEAL U</b>, ProPILOT du Qashqai</td></tr>
+   <tr><td><b>3</b></td><td>La voiture conduit seule dans certains cas (bouchons sur autoroute), le conducteur peut lâcher les yeux et doit reprendre la main si on le lui demande</td><td>quelques berlines haut de gamme, sur autorisation</td></tr>
+   <tr><td><b>4-5</b></td><td>Autonomie complète</td><td>robots-taxis, hors Europe</td></tr>
+  </table>
+  <div class="warn">Si vous lâchez le volant trop longtemps, l'ICC vous alerte puis se coupe. Ce n'est pas un pilote automatique.</div>`,
+  k:"autonome autopilote niveau 2 sae conduite autonome"},
+ {t:"SEAL U Boost vs Qashqai e-POWER (ProPILOT)", h:`
+  <table>
+   <tr><th></th><th>SEAL U DM-i Boost</th><th>Qashqai e-POWER</th></tr>
+   <tr><td>Niveau</td><td>2</td><td>2</td></tr>
+   <tr><td>Nom</td><td>ACC + <b>ICC</b></td><td><b>ProPILOT Assist</b> (avec Navi-Link)</td></tr>
+   <tr><td>Vitesse + distance</td><td>✓ de 0 à 150 km/h</td><td>✓</td></tr>
+   <tr><td>Centrage dans la voie</td><td>✓ de 0 à 120 km/h</td><td>✓</td></tr>
+   <tr><td>Mains sur le volant</td><td>obligatoire</td><td>obligatoire</td></tr>
+   <tr><td>Adaptation aux limitations</td><td>panneaux lus par la caméra (TSR), puis proposition de nouvelle vitesse à confirmer (ISLC)</td><td>panneaux + données de la carte GPS (Navi-Link)</td></tr>
+   <tr><td>Changement de voie automatique</td><td>non (alerte LCA seulement)</td><td>non sur la version européenne</td></tr>
+   <tr><td>Stationnement automatique</td><td>non sur la Boost (caméra 360° et radars)</td><td>ProPILOT Park selon finition</td></tr>
+  </table>
+  <p><b>En résumé</b> : pour l'usage autoroute (garder la vitesse, la distance et la voie), votre SEAL U fait <b>la même chose</b> que le ProPILOT du Qashqai. Le Nissan a deux petits plus selon les versions : il ralentit en s'aidant de la carte GPS, et il peut se garer seul avec ProPILOT Park. Le BYD vous demande de confirmer chaque nouvelle limitation, mais centre la voiture jusqu'à 120 km/h.</p>`,
+  k:"qashqai propilot nissan comparaison e-power navi-link"},
+ {t:"Utiliser l'ICC au mieux sur autoroute", h:`
+  <div class="how"><b>Comment faire</b><ol>
+   <li>Sur une voie bien marquée, ceinture bouclée, en D : <b>bouton régulateur</b> du volant, puis <b>−/SET</b> pour caler la vitesse.</li>
+   <li>Choisissez la <b>distance</b> (3 barres, c'est confortable sur autoroute).</li>
+   <li>Appuyez sur le <b>bouton ICC</b> : le volant aide à rester au centre (voyant ICC allumé, lignes colorées au combiné).</li>
+   <li>Activez l'<b>ISLC</b> (${P("ADAS → Aide à la conduite → TSR → ISLC")}) : à chaque nouveau panneau, abaissez le levier du régulateur pour accepter la nouvelle vitesse.</li>
+   <li>Gardez les mains posées sur le volant, avec une légère tension : c'est ce que la voiture détecte.</li>
+  </ol></div>
+  <ul>
+   <li><b>Pour changer de voie</b> : mettez le clignotant et tournez vous-même. L'aide reprend une fois la nouvelle voie atteinte.</li>
+   <li><b>Dans les bouchons</b>, l'ACC suit la file jusqu'à l'arrêt. Après un arrêt, relancez avec l'accélérateur ou <b>+/RES</b>.</li>
+   <li><b>Coupez-le</b> dans les zones de travaux, sur routes sans marquage, sous la neige ou par forte pluie : la caméra voit mal et le centrage devient hésitant.</li>
+   <li>En descente, en mode HEV ou EV, la voiture récupère de l'énergie en ralentissant : c'est normal.</li>
+  </ul>`,
+  k:"icc autoroute astuce utilisation régulateur centrage bouchons"},
+ {t:"Et demain ? (God's Eye)", h:`
+  <p>En Chine, BYD équipe ses modèles récents de <b>« God's Eye »</b>, un système plus poussé (navigation assistée sur autoroute, changements de voie automatiques, stationnement automatique). Certaines versions utilisent un lidar sur le toit.</p>
+  <p>En Europe, il arrive progressivement sur les modèles haut de gamme du groupe, à commencer par la <b>Denza Z9 GT</b>. <b>Rien n'est annoncé pour le SEAL U actuel</b>, qui n'a pas le matériel (capteurs, calculateur) nécessaire. Une mise à jour à distance pourra améliorer les aides existantes, mais ne la rendra pas autonome.</p>`,
+  k:"god's eye dipilot avenir lidar denza mise à jour"}
+ ]
+});
+})();
+
 </script>
 <script>
 (function(){
@@ -1018,7 +1260,7 @@ window.GUIDE.unshift({
 
   function home(){
     T.innerHTML = DEF_T; B.hidden = true;
-    const quick = [['poste',0,'🧭 Tableau de bord'],['poste',5,'📱 CarPlay'],['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus'],['fiche',2,'⚡ Temps de charge']];
+    const quick = [['poste',0,'🧭 Tableau de bord'],['voix',0,'🎙️ Hi BYD'],['voix',5,'📱 CarPlay'],['autonome',1,'🤖 vs Qashqai'],['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus'],['fiche',2,'⚡ Temps de charge'],['fiche',3,'🏠 Recharge maison']];
     V.innerHTML =
       '<section class="hero"><h1>Votre SEAL U DM-i, en clair</h1><p>Boost · Obsidian Black · intérieur brun noisette. Les fonctions expliquées simplement, sans les 300 pages du manuel.</p>'+
       '<div class="quick">'+quick.map(q=>'<a class="chip" href="#'+q[0]+'-'+q[1]+'">'+q[2]+'</a>').join('')+'</div></section>'+
@@ -1072,6 +1314,33 @@ window.GUIDE.unshift({
   B.onclick = ()=>{ if(Q.value){ Q.value=''; } if(location.hash) location.hash=''; else route(); };
   window.addEventListener('hashchange', route);
   route();
+
+  // ---- versions ----
+  const AV=window.APPVER, $=id=>document.getElementById(id);
+  $('vnum').textContent='v'+AV.version; $('vdate').textContent=AV.date;
+  $('vlog').innerHTML=AV.log.map(l=>'<li><b>v'+l[0]+'</b> ('+l[1]+') : '+l[2]+'</li>').join('');
+  const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);};
+  const cmpv=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0);}return 0;};
+  async function checkUpd(manual){
+    if(manual){$('vchk').textContent='Recherche…';}
+    try{
+      const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+      if(!r.ok) throw 0;
+      const j=await r.json();
+      if(cmpv(j.version,AV.version)>0){ $('updtxt').innerHTML='<b>Version '+j.version+' disponible</b><br>'+(j.note||''); $('upd').classList.add('show'); }
+      else if(manual) toast('Vous avez la dernière version (v'+AV.version+')');
+    }catch(e){ if(manual) toast('Impossible de vérifier : hors connexion ?'); }
+    if(manual){$('vchk').textContent='Rechercher une mise à jour';}
+  }
+  async function doUpd(){
+    $('updgo').textContent='…';
+    try{ if('serviceWorker' in navigator){ const rg=await navigator.serviceWorker.getRegistration(); if(rg) await rg.update(); }
+         if(window.caches){ for(const k of await caches.keys()) await caches.delete(k); } }catch(e){}
+    location.reload();
+  }
+  $('vchk').onclick=()=>checkUpd(true); $('updgo').onclick=doUpd;
+  setTimeout(()=>checkUpd(false),1500);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpd(false); });
 
   if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
