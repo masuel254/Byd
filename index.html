@@ -73,6 +73,23 @@ th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;le
 .how{background:color-mix(in srgb,var(--acc) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:12px;padding:10px 12px 4px;margin:0 0 12px}
 .how>b{display:block;color:var(--acc);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .how ol{margin:0 0 6px;padding-left:20px}.how li{margin:0 0 6px;font-size:14.8px}
+.fig{margin:2px 0 10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .sh{fill:color-mix(in srgb,var(--tx) 6%,transparent);stroke:var(--line);stroke-width:1.2}
+.fig .ln,.fig .wh{fill:none;stroke:var(--mut);stroke-width:1.6}
+.fig .wh{stroke-width:7;stroke:color-mix(in srgb,var(--tx) 30%,transparent)}
+.fig .hub{fill:color-mix(in srgb,var(--tx) 14%,transparent)}
+.fig .scr{fill:color-mix(in srgb,var(--acc) 12%,var(--card));stroke:var(--mut);stroke-width:1.4}
+.fig .hud{fill:none;stroke:var(--acc);stroke-dasharray:3 3;stroke-width:1.4}
+.fig .pad,.fig .pod{fill:color-mix(in srgb,var(--tx) 9%,transparent);stroke:var(--line)}
+.fig .ic2{fill:none;stroke:var(--mut);stroke-width:1.3}
+.fig .key,.fig .keys rect{fill:color-mix(in srgb,var(--tx) 12%,var(--card));stroke:var(--mut);stroke-width:1}
+.fig .key.acc{fill:color-mix(in srgb,var(--acc) 45%,var(--card))}
+.fig .haz{fill:#ef4444}
+.fig text{fill:var(--tx);font:600 9px -apple-system,Inter,sans-serif;text-anchor:middle}
+.fig .tl{font-size:10px}.fig .ts{font-size:8px;font-weight:600;fill:var(--mut)}.fig .tk{font-size:11px;font-weight:800}.fig .big{font-size:20px;font-weight:700}
+.fig .mk circle{fill:var(--acc)}.fig .mk text{fill:#fff;font-size:10px;font-weight:800}
+ol.leg{padding-left:24px}ol.leg li::marker{color:var(--acc);font-weight:800}
 .note,.warn,.lvl{border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:14.2px}
 .note{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc)}
 .warn{background:color-mix(in srgb,#ef4444 13%,transparent);border-left:3px solid #ef4444}
@@ -607,11 +624,11 @@ window.GUIDE = [
       </table>`,
       k: "écran langue wifi réglages raccourcis vocal" },
     { t: "Téléphone : CarPlay, Android Auto, USB, induction", h: `
-      <div class="how"><b>Comment faire</b><ol><li><b>CarPlay / Android Auto sans fil</b> : activez Bluetooth et Wi-Fi sur le téléphone, puis lancez l'appairage depuis l'écran de la voiture et acceptez sur le téléphone.</li><li><b>Recharge sans fil</b> : posez le téléphone à plat sur le socle à induction de la console (15 W).</li><li>Pour reconnecter plus tard, il suffit de monter avec Bluetooth et Wi-Fi activés.</li></ol></div>
+      <div class="how"><b>Comment faire</b><ol><li><b>CarPlay / Android Auto sans fil</b> : activez Bluetooth et Wi-Fi sur le téléphone, puis lancez l'appairage depuis l'écran de la voiture et acceptez sur le téléphone.</li><li><b>Recharge sans fil</b> : la console a <b>deux socles à induction</b> (15 W chacun). Posez le téléphone à plat dessus.</li><li>Pour reconnecter plus tard, il suffit de monter avec Bluetooth et Wi-Fi activés.</li></ol></div>
       <table>
         <tr><td>Ports USB avant</td><td>2 × USB-C (18 W et 60 W). Branchez un ordinateur portable sur le port 60 W.</td></tr>
         <tr><td>Ports USB arrière</td><td>2 × USB-C 18 W</td></tr>
-        <tr><td>Socle à induction</td><td>15 W</td></tr>
+        <tr><td>Socles à induction</td><td>2 × 15 W</td></tr>
         <tr><td>Prise 12 V</td><td>pour un compresseur ou une glacière</td></tr>
       </table>
       <p>L'écran central de 15,6" pivote électriquement (portrait ou paysage), avec le bouton personnalisable du volant ou dans l'écran.</p>
@@ -821,6 +838,165 @@ window.GUIDE = [
 }
 ];
 
+/* Section « Poste de conduite » : schémas SVG originaux (simplifiés) */
+(function(){
+const M=(x,y,n)=>`<g class="mk"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+3.6}">${n}</text></g>`;
+const L=(items)=>'<ol class="leg">'+items.map(i=>`<li>${i}</li>`).join('')+'</ol>';
+
+const overview = `<div class="fig"><svg viewBox="0 0 360 230" role="img" aria-label="Schéma du poste de conduite">
+ <path class="sh" d="M0 40 Q180 18 360 40 L360 150 Q300 128 180 132 Q60 128 0 150Z"/>
+ <rect class="hud" x="62" y="44" width="70" height="10" rx="3"/>
+ <rect class="scr" x="66" y="62" width="64" height="26" rx="5"/>
+ <rect class="scr" x="176" y="50" width="112" height="66" rx="7"/>
+ <rect class="ln" x="190" y="124" width="84" height="14" rx="4"/>
+ <path class="ln" d="M205 140 L255 140 L262 228 L198 228Z"/>
+ <rect class="pad" x="210" y="146" width="16" height="12" rx="2"/><rect class="pad" x="234" y="146" width="16" height="12" rx="2"/>
+ <rect class="ln" x="224" y="166" width="12" height="20" rx="4"/>
+ <rect class="ln" x="292" y="132" width="58" height="26" rx="5"/>
+ <rect class="ln" x="8" y="104" width="18" height="22" rx="3"/><rect class="ln" x="334" y="70" width="18" height="22" rx="3"/>
+ <circle class="wh" cx="98" cy="150" r="52"/><circle class="hub" cx="98" cy="150" r="17"/>
+ <rect class="pod" x="62" y="142" width="16" height="14" rx="3"/><rect class="pod" x="118" y="142" width="16" height="14" rx="3"/>
+ <path class="ln" d="M44 124 L22 118"/><path class="ln" d="M152 124 L172 118"/>
+ <rect class="ln" x="30" y="190" width="22" height="10" rx="2"/>
+ ${M(97,36,1)}${M(140,75,2)}${M(232,40,3)}${M(54,170,4)}${M(142,170,5)}${M(14,116,6)}${M(180,112,7)}${M(230,165,8)}${M(218,124,9)}${M(321,145,10)}${M(41,212,11)}${M(17,96,12)}
+</svg></div>` + L([
+ "<b>Affichage tête haute (HUD)</b>, projeté dans le pare-brise",
+ "<b>Combiné d'instruments 12,3\"</b> derrière le volant (vitesse, modes, autonomie)",
+ "<b>Écran central 15,6\"</b> tactile et pivotant (CarPlay, clim, réglages)",
+ "<b>Boutons gauches du volant</b> : régulateur (ACC/ICC)",
+ "<b>Boutons droits du volant</b> : multimédia, téléphone, voix, menus du combiné",
+ "<b>Commodo gauche</b> : feux et clignotants",
+ "<b>Commodo droit</b> : essuie-glaces et lave-glace",
+ "<b>Console centrale</b> : sélecteur, P, EV/HEV, MODE, frein de parking, démarrage (voir fiche suivante)",
+ "<b>Aérateurs centraux</b>",
+ "<b>Boîte à gants</b>",
+ "<b>Sous le tableau, côté conducteur</b> : réglage de hauteur des phares, vide-poche à billets, tirette du capot (plus bas, près de la porte)",
+ "<b>Porte conducteur</b> : vitres, verrouillage central, rétroviseurs, ouverture du hayon"
+]);
+
+const console_ = `<div class="fig"><svg viewBox="0 0 360 250" role="img" aria-label="Schéma de la console centrale">
+ <rect class="sh" x="40" y="10" width="280" height="232" rx="18"/>
+ <rect class="pad" x="92" y="22" width="66" height="44" rx="6"/><rect class="pad" x="202" y="22" width="66" height="44" rx="6"/>
+ <path class="ic2" d="M125 36 a8 8 0 1 0 0.1 0M235 36 a8 8 0 1 0 0.1 0"/>
+ <rect class="ln" x="160" y="76" width="40" height="64" rx="12"/><text class="tl" x="180" y="100">R</text><text class="tl" x="180" y="113">N</text><text class="tl" x="180" y="126">D</text>
+ <rect class="key" x="162" y="148" width="36" height="16" rx="4"/><text class="tk" x="180" y="160">P</text>
+ <rect class="key acc" x="132" y="128" width="20" height="30" rx="5"/><text class="ts" x="142" y="172">EV/HEV</text>
+ <rect class="key acc" x="208" y="128" width="20" height="30" rx="5"/><text class="ts" x="218" y="172">MODE</text>
+ <rect class="key" x="58" y="132" width="44" height="22" rx="5"/><text class="ts" x="80" y="146">START</text>
+ <rect class="key" x="258" y="132" width="44" height="22" rx="5"/><text class="ts" x="280" y="146">EPB (P)</text>
+ <g class="keys"><rect x="62" y="80" width="18" height="12" rx="3"/><rect x="86" y="80" width="18" height="12" rx="3"/><rect x="62" y="98" width="18" height="12" rx="3"/><rect x="86" y="98" width="18" height="12" rx="3"/>
+ <rect x="256" y="80" width="18" height="12" rx="3"/><rect x="280" y="80" width="18" height="12" rx="3"/><rect x="256" y="98" width="18" height="12" rx="3"/><rect x="280" y="98" width="18" height="12" rx="3"/></g>
+ <path class="haz" d="M71 82 l5 8 h-10z"/>
+ <circle class="ln" cx="306" cy="172" r="9"/>
+ <circle class="ln" cx="148" cy="212" r="20"/><circle class="ln" cx="212" cy="212" r="20"/>
+ ${M(70,40,1)}${M(140,90,2)}${M(180,182,3)}${M(122,124,4)}${M(238,124,5)}${M(56,170,6)}${M(298,120,7)}${M(52,92,8)}${M(310,92,9)}${M(324,172,10)}${M(180,212,11)}
+</svg></div>` + L([
+ "<b>Deux socles de recharge à induction</b> (15 W chacun) : un téléphone par place avant",
+ "<b>Sélecteur de vitesses</b> : poussez pour R, tirez pour D, au centre N. Pied sur le frein pour quitter P",
+ "<b>Bouton P</b> : stationnement, à l'arrêt complet uniquement",
+ "<b>Levier EV/HEV</b> : vers l'avant = EV, vers l'arrière = HEV, maintenu 3 s vers l'avant = MAX EV",
+ "<b>Levier MODE</b> : SPORT → NORMAL → ÉCO → Neige",
+ "<b>START/STOP</b> : démarrer ou éteindre, pied sur le frein",
+ "<b>Frein de parking (EPB)</b> : tirer pour serrer, appuyer (pied sur le frein) pour desserrer",
+ "<b>Boutons de raccourcis, à gauche du sélecteur</b> : <b>warning</b> (triangle rouge), <b>ESC</b>, angles morts (BSD), alerte de voie et <b>Auto Hold (AVH)</b>. Repérez-les à leurs pictogrammes",
+ "<b>Boutons de raccourcis, à droite du sélecteur</b> : autres fonctions, repérées par leurs pictogrammes",
+ "<b>Molette multimédia</b> : volume / navigation dans l'écran central",
+ "<b>Porte-gobelets</b>, avec sous l'accoudoir le grand vide-poche"
+]) + `<div class="note">Schéma simplifié : la disposition exacte des petits boutons peut varier légèrement selon l'année de fabrication. Fiez-vous aux pictogrammes.</div>`;
+
+const wheel = `<div class="fig"><svg viewBox="0 0 360 210" role="img" aria-label="Schéma des boutons du volant">
+ <circle class="wh" cx="180" cy="112" r="92"/><circle class="hub" cx="180" cy="112" r="30"/>
+ <rect class="pod" x="82" y="92" width="62" height="48" rx="10"/><rect class="pod" x="216" y="92" width="62" height="48" rx="10"/>
+ <g class="keys"><rect x="90" y="98" width="20" height="12" rx="3"/><rect x="116" y="98" width="20" height="12" rx="3"/>
+ <rect x="90" y="120" width="20" height="14" rx="3"/><rect x="116" y="116" width="20" height="9" rx="2"/><rect x="116" y="127" width="20" height="9" rx="2"/>
+ <rect x="224" y="98" width="20" height="12" rx="3"/><rect x="250" y="98" width="20" height="12" rx="3"/>
+ <rect x="224" y="120" width="12" height="14" rx="3"/><rect x="240" y="118" width="14" height="18" rx="4"/><rect x="258" y="120" width="12" height="14" rx="3"/></g>
+ ${M(70,92,1)}${M(126,82,2)}${M(70,132,3)}${M(152,128,4)}${M(234,82,5)}${M(290,92,6)}${M(247,152,7)}${M(290,132,8)}
+</svg></div>
+<table><tr><th colspan="2">Côté gauche : régulateur</th></tr>
+<tr><td>1</td><td><b>Bouton régulateur</b> : allume ou éteint l'ACC (veille)</td></tr>
+<tr><td>2</td><td><b>Bouton ICC</b> : ajoute le centrage dans la voie (l'ACC doit être actif)</td></tr>
+<tr><td>3</td><td><b>Molette ou bascule +/RES et −/SET</b> : −/SET enregistre la vitesse actuelle puis la baisse, +/RES reprend la dernière vitesse puis l'augmente</td></tr>
+<tr><td>4</td><td><b>Distance − / +</b> : écart avec la voiture de devant</td></tr>
+<tr><th colspan="2">Côté droit : multimédia et menus</th></tr>
+<tr><td>5</td><td><b>Téléphone</b> (décrocher / raccrocher) et <b>commande vocale</b></td></tr>
+<tr><td>6</td><td><b>Bouton personnalisable</b> : par défaut, il fait pivoter l'écran central. Un appui long permet d'en choisir la fonction (photo dashcam, verrouillage…)</td></tr>
+<tr><td>7</td><td><b>Molette</b> : volume (tourner), sourdine ou validation (appuyer)</td></tr>
+<tr><td>8</td><td><b>◁ ▷</b> : piste ou station précédente / suivante, navigation dans les menus du combiné. <b>MODE</b> : change de source audio</td></tr>
+</table><div class="note">Les pictogrammes exacts sont sur les boutons. Ce schéma montre surtout <b>quel côté fait quoi</b> : à gauche la conduite, à droite le multimédia.</div>`;
+
+const cluster = `<div class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="Schéma du combiné d'instruments">
+ <rect class="scr" x="6" y="12" width="348" height="136" rx="40"/>
+ <circle class="ln" cx="62" cy="82" r="40"/><circle class="ln" cx="298" cy="82" r="40"/>
+ <text class="big" x="62" y="88">65</text><text class="ts" x="62" y="102">kW</text>
+ <text class="big" x="298" y="88">80</text><text class="ts" x="298" y="102">km/h</text>
+ <text class="tl" x="130" y="34">21:08</text><text class="tl" x="172" y="34">HEV</text><text class="tl" x="196" y="34">D</text><text class="tl" x="220" y="34">ÉCO</text><text class="tl" x="262" y="34">−2°C</text>
+ <path class="ln" d="M150 120 L170 52 M210 52 L230 120"/><rect class="key acc" x="172" y="78" width="16" height="24" rx="4"/>
+ <rect class="ln" x="112" y="126" width="40" height="6" rx="3"/><text class="ts" x="168" y="132">86 %</text><text class="ts" x="205" y="132">88 km</text><rect class="ln" x="226" y="126" width="30" height="6" rx="3"/><text class="ts" x="300" y="132">ODO</text>
+ ${M(30,40,1)}${M(130,16,2)}${M(172,16,3)}${M(196,16,4)}${M(220,16,5)}${M(244,46,6)}${M(262,16,7)}${M(330,40,8)}${M(318,140,9)}${M(205,146,10)}${M(241,146,11)}${M(168,146,12)}${M(132,146,13)}
+</svg></div>` + L([
+ "<b>Puissance</b> : énergie demandée (à droite du zéro) ou récupérée au freinage (à gauche)",
+ "Heure","<b>Mode DM</b> : EV ou HEV (EV en bleu = MAX EV)","<b>Rapport engagé</b> : P, R, N, D",
+ "<b>Mode de conduite</b> : ÉCO, NORMAL, SPORT ou Neige","Direction (boussole)","Température extérieure",
+ "<b>Vitesse</b>, avec la limite détectée par la caméra","<b>Compteur kilométrique</b> (ODO, trajets A et B, EV, HEV)",
+ "<b>Autonomie</b> restante","<b>Jauge d'essence</b>","<b>Batterie en %</b> (ou en km, au choix)","<b>Jauge de batterie</b>"
+]) + `<p>Au centre, la voiture et les lignes de voie montrent l'état des aides : véhicule suivi par l'ACC, lignes colorées quand l'ICC centre la voiture, alertes. Les voyants s'allument sur les bords gauche et droit (voir la rubrique <b>Voyants</b>).</p>
+<div class="how"><b>Comment faire</b><ol><li><b>Changer de page</b> au combiné : ◁ ▷ du volant (côté droit), puis la molette pour choisir.</li><li><b>Pression des pneus, consommation, trajets</b> : faites défiler les pages d'informations de conduite.</li><li><b>Batterie en % ou en km</b> : écran central, ${'<span class="path">Nouvelle énergie</span>'}.</li><li><b>Remettre un trajet à zéro</b> : affichez-le avec le bouton ODO/TRIP, puis maintenez TRIP A ou TRIP B appuyé.</li></ol></div>`;
+
+const center = `<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Schéma de l'écran central">
+ <rect class="scr" x="10" y="10" width="340" height="180" rx="12"/>
+ <rect class="ln" x="10" y="10" width="340" height="18" rx="6"/>
+ <rect class="pad" x="22" y="40" width="150" height="100" rx="8"/><text class="ts" x="97" y="94">Carte / CarPlay</text>
+ <rect class="pad" x="182" y="40" width="74" height="48" rx="8"/><rect class="pad" x="264" y="40" width="74" height="48" rx="8"/><rect class="pad" x="182" y="94" width="156" height="46" rx="8"/>
+ <text class="ts" x="219" y="68">widget</text><text class="ts" x="301" y="68">widget</text><text class="ts" x="260" y="121">widget</text>
+ <rect class="ln" x="10" y="150" width="340" height="40" rx="0"/>
+ <g class="keys"><rect x="24" y="160" width="20" height="20" rx="5"/><rect x="56" y="160" width="20" height="20" rx="5"/><rect x="150" y="160" width="60" height="20" rx="6"/><rect x="284" y="160" width="20" height="20" rx="5"/><rect x="316" y="160" width="20" height="20" rx="5"/></g>
+ <text class="ts" x="180" y="174">22°  ❄  22°</text>
+ ${M(300,19,1)}${M(97,32,2)}${M(260,32,3)}${M(40,148,4)}${M(180,148,5)}${M(326,148,6)}
+</svg></div>` + L([
+ "<b>Barre d'état</b> : faites-la <b>glisser vers le bas</b> pour les raccourcis (Wi-Fi, Bluetooth, luminosité, sourdine, volant et sièges chauffants, son moteur, SOC…)",
+ "<b>Grande zone</b> : navigation, CarPlay / Android Auto, médias",
+ "<b>3 widgets</b> personnalisables : appui long pour remplacer, déplacer ou supprimer",
+ "<b>Accueil et applications</b>",
+ "<b>Climatisation</b> : température conducteur et passager, A/C, accès à l'écran complet",
+ "<b>Raccourcis véhicule</b> : réglages, caméra 360°, rotation de l'écran"
+]) + `<table><tr><th>Menu</th><th>Ce qu'on y règle</th></tr>
+<tr><td><b>Paramètres du véhicule</b></td><td>verrouillages, clé numérique, sièges, lumières, châssis (direction), climatisation, rappels</td></tr>
+<tr><td><b>Nouvelle énergie</b></td><td>charge programmée, gestionnaire d'énergie (SOC, récupération), port de charge, décharge V2L, affichage % ou km</td></tr>
+<tr><td><b>ADAS</b></td><td>sécurité active (AEB, angles morts), aide à la conduite (voie, TSR, fatigue, enfants), stationnement, HUD, ESC</td></tr>
+<tr><td><b>État du véhicule</b></td><td>révision, position d'entretien des essuie-glaces, mode de secours EPB</td></tr>
+<tr><td><b>Paramètres système</b></td><td>langue, Wi-Fi, Bluetooth, réinitialisation</td></tr></table>
+<div class="how"><b>Comment faire</b><ol><li><b>Pivoter l'écran</b> (portrait / paysage) : bouton de rotation dans l'écran, ou bouton personnalisable du volant. En roulant, préférez le mode paysage.</li><li><b>Commande vocale</b> : dites « Hi BYD » puis votre demande (« mets la clim à 21 degrés », « appelle… »).</li><li><b>Nettoyer l'écran</b> : chiffon doux juste humide, jamais de produit.</li></ol></div>`;
+
+const carplay = `<div class="how"><b>Comment faire : première connexion</b><ol>
+<li>Voiture allumée, à l'arrêt.</li>
+<li>Sur le téléphone, activez <b>Bluetooth</b> et <b>Wi-Fi</b> (iPhone : Réglages → Général → CarPlay ; Android : Android Auto installé et à jour).</li>
+<li>Sur l'écran central, ouvrez l'application <b>CarPlay</b> ou <b>Android Auto</b> (ou le menu Bluetooth) et lancez l'appairage.</li>
+<li>Vérifiez que le code affiché est le même sur les deux écrans, puis acceptez sur le téléphone. Autorisez CarPlay même quand le téléphone est verrouillé.</li>
+<li>CarPlay s'ouvre dans la grande zone de l'écran. Ensuite, la connexion se fait toute seule à chaque démarrage.</li>
+</ol></div>
+<ul>
+<li><b>Revenir à l'interface BYD</b> : bouton d'accueil de l'écran. CarPlay reste actif en arrière-plan.</li>
+<li><b>Siri / Google Assistant</b> : dites « Dis Siri » ou « Ok Google », ou touchez l'icône micro dans CarPlay / Android Auto. « Hi BYD » commande la voiture (clim, sièges…), l'assistant du téléphone commande vos applis (messages, Waze…).</li>
+<li><b>Recharge pendant ce temps</b> : posez le téléphone sur un socle à induction. CarPlay sans fil consomme beaucoup de batterie.</li>
+<li><b>Deux téléphones</b> : un seul à la fois pilote CarPlay. L'autre peut rester connecté en Bluetooth pour les appels.</li>
+</ul>
+<div class="note"><b>Ça ne se connecte pas ?</b> Coupez puis rallumez Bluetooth et Wi-Fi sur le téléphone. Supprimez la voiture dans la liste CarPlay du téléphone et l'appareil dans la liste Bluetooth de la voiture, puis recommencez. Une mise à jour du téléphone ou de la voiture règle aussi souvent le problème.</div>`;
+
+window.GUIDE.unshift({
+  id:"poste", title:"Poste de conduite", sub:"Tableau de bord, console, volant, écrans, CarPlay", color:"#e2b48a",
+  icon:'<circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="2.5"/><path d="M4.5 11h5M14.5 11h5M12 15.5V21"/>',
+  topics:[
+    {t:"Vue d'ensemble du tableau de bord", h:overview, k:"tableau de bord schéma dessin emplacement commandes"},
+    {t:"Console centrale : sélecteur et boutons", h:console_, k:"console sélecteur p ev hev mode start epb boutons induction"},
+    {t:"Boutons du volant", h:wheel, k:"volant boutons régulateur molette téléphone vocal"},
+    {t:"Combiné d'instruments (écran derrière le volant)", h:cluster, k:"combiné compteur écran conducteur vitesse autonomie jauge"},
+    {t:"Écran central 15,6\" : menus et raccourcis", h:center, k:"écran central multimédia menus widgets raccourcis rotation"},
+    {t:"CarPlay & Android Auto sans fil", h:carplay, k:"carplay android auto iphone connexion sans fil bluetooth siri"}
+  ]
+});
+})();
+
 </script>
 <script>
 (function(){
@@ -842,7 +1018,7 @@ window.GUIDE = [
 
   function home(){
     T.innerHTML = DEF_T; B.hidden = true;
-    const quick = [['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus'],['fiche',2,'⚡ Temps de charge']];
+    const quick = [['poste',0,'🧭 Tableau de bord'],['poste',5,'📱 CarPlay'],['charge',0,'🔌 Recharger'],['dm',1,'⚡ Changer de mode'],['voyants',1,'🔴 Voyant rouge'],['cles',2,'📱 Clé téléphone'],['panne',2,'🛞 Crevaison'],['entretien',1,'🛞 Pression pneus'],['fiche',2,'⚡ Temps de charge']];
     V.innerHTML =
       '<section class="hero"><h1>Votre SEAL U DM-i, en clair</h1><p>Boost · Obsidian Black · intérieur brun noisette. Les fonctions expliquées simplement, sans les 300 pages du manuel.</p>'+
       '<div class="quick">'+quick.map(q=>'<a class="chip" href="#'+q[0]+'-'+q[1]+'">'+q[2]+'</a>').join('')+'</div></section>'+
