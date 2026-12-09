@@ -4,12 +4,9 @@ Application web installable (PWA) qui résume le manuel d'utilisation français 
 
 Guide non officiel. En cas de doute, le manuel BYD fait foi.
 
-## Mise en ligne avec GitHub Pages
+## Adresse
 
-1. Créez un dépôt public sur GitHub, par exemple `sealu-guide`.
-2. Envoyez tous les fichiers de ce dossier à la racine du dépôt (bouton **Add file → Upload files**).
-3. Allez dans **Settings → Pages**. Dans « Build and deployment », choisissez **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis enregistrez.
-4. Au bout d'une à deux minutes, l'appli est en ligne à l'adresse `https://VOTRE-PSEUDO.github.io/sealu-guide/`.
+https://masuel254.github.io/byd/ (GitHub Pages, branche `main`, dossier racine). Les mises à jour sont poussées directement dans ce dépôt.
 
 ## Installer sur le téléphone
 
@@ -24,6 +21,7 @@ Guide non officiel. En cas de doute, le manuel BYD fait foi.
 | `manifest.webmanifest` | Nom, icône et couleurs pour l'installation |
 | `sw.js` | Fonctionnement hors connexion |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icônes |
+| `version.json` | Numéro de version, détection des mises à jour |
 | `.nojekyll` | Demande à GitHub Pages de servir les fichiers tels quels |
 
-Après une modification de `index.html`, changez le numéro de version dans `sw.js` (`sealu-guide-v1` → `v2`) pour que les téléphones récupèrent la nouvelle version.
+À chaque mise à jour, `version.json` change de numéro et le cache de `sw.js` passe à la version suivante (`sealu-guide-vN`) : l'appli installée propose alors « Mettre à jour ».
